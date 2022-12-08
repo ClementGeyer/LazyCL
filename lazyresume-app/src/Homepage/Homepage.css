@@ -1,0 +1,41 @@
+.homepage{
+    width: 80%;
+    margin: auto;
+}
+
+.sitePresentation{
+    height: 50vh;
+    margin-top: 5rem;
+}
+
+.sitePresentation h1{
+    margin-bottom: 3rem;
+}
+
+.getStartedBtn{
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    width: 15rem;
+    height: 4rem;
+    border-radius: 1rem;
+    font-size: 1rem;
+    margin: 2rem;
+    cursor: pointer;
+}
+
+.getStartedBtn:hover{
+    background-color: var(--primary-darker);
+}
+
+.exampleLMGrid{
+    display: grid;
+    grid-template-rows: 33% 33% 33%;
+    grid-template-columns: 33% 33% 33%;
+}
+
+.exampleLMImage img{
+    width: 80%;
+    height: 90%;
+    margin: 2rem;
+}

@@ -1,0 +1,14 @@
+:root {
+  --primary: #9ae17b;
+  --primary-darker: #6bba62;
+  --secondary: #307470;
+  --secondary-darker: #42476d;
+}
+
+body{
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(to bottom, white, #83adab);
+}
