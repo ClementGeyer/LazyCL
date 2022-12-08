@@ -30,12 +30,10 @@
 
 .exampleLMGrid{
     display: grid;
-    grid-template-rows: 33% 33% 33%;
     grid-template-columns: 33% 33% 33%;
 }
 
 .exampleLMImage img{
-    width: 80%;
-    height: 90%;
+    width: 60%;
     margin: 2rem;
 }
