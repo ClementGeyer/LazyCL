@@ -18,7 +18,7 @@ function Homepage() {
             <div className='sitePresentation'>
                 <h1>Tired of writing your cover letter ?</h1>
                 <p>Guide an AI through some simples steps to have a generated cover letter</p>
-                <button className='getStartedBtn' onClick={routeChange}>Get Started</button>
+                <button className='button' onClick={routeChange}>Get Started</button>
             </div>
 
             <div className='examples'>

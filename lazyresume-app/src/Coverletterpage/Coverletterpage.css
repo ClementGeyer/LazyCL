@@ -1,0 +1,32 @@
+.coverletterpage{
+    width: 40%;
+    margin: auto;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border: 1px solid var(--secondary);
+    border-radius: 1rem;
+    background-color: var(--primary);
+}
+.coverletterinput{
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+    text-align: center;
+    margin: auto;
+    margin-bottom: 4rem;
+}
+.coverletterinput label{
+    margin-bottom: 1rem;
+}
+.coverletterinput input{
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--secondary)
+}
+.coverletterinput input:focus{
+    outline: none;
+}
+.generateBtn{
+    display: flex;
+    justify-content: center;
+}

@@ -2,7 +2,7 @@
   --primary: #9ae17b;
   --primary-darker: #6bba62;
   --secondary: #307470;
-  --secondary-darker: #42476d;
+  --secondary-darker: #194b47;
 }
 
 body{
@@ -10,5 +10,21 @@ body{
   left: 0;
   width: 100%;
   height: 100vh;
-  background: linear-gradient(to bottom, white, #83adab);
+
+}
+
+.button{
+  background-color: var(--secondary);
+  color: white;
+  border: none;
+  width: 15rem;
+  height: 4rem;
+  border-radius: 1rem;
+  font-size: 1rem;
+  margin: 2rem;
+  cursor: pointer;
+}
+
+.button:hover{
+  background-color: var(--secondary-darker);
 }
