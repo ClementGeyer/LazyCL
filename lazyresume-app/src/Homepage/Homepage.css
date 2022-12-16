@@ -11,7 +11,8 @@ body {
   
   .homepage h1 {
     font-size: 2rem;
-    margin-bottom: 1rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
   }
   
   .homepage p {
@@ -29,22 +30,62 @@ body {
     color: var(--secondary-color);
   }
   
+  :root {
+    --main-color: #4c4c4c;
+    --dark-main-color: #3a3a3a;
+    --secondary-color: #f1f4c6;
+    --dark-secondary-color: #959d56;
+    --font-size: 16px;
+  }
+  
   .homepage .resume-pictures {
     display: flex;
     flex-wrap: wrap;
     margin-bottom: 2rem;
+    justify-content: space-around;
   }
   
   .homepage .resume-picture {
-    width: 48%;
+    width: 30%;
     padding: 1%;
     box-sizing: border-box;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
   }
   
   .homepage .resume-picture img {
-    width: 75%;
+    width: 100%;
     height: auto;
+    transition: all 0.3s ease;
+  }
+  
+  .homepage .resume-picture img:active {
+    display: block;
+    top: 0;
+    left: 0;
+    position: fixed;
+    z-index: 9999;
+    overflow: auto;
+  }
+  
+  .homepage .resume-picture .text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 1rem;
+    font-size: 1.6rem;
+    text-align: center;
   }  
+
+  .homepage .buttonDiv {
+    display: flex;
+    margin-top: 2rem;
+  }
 
   .homepage .button {
     display: inline-block;
@@ -54,9 +95,31 @@ body {
     border-radius: 10px;
     font-size: 1.6rem;
     text-decoration: none;
+    margin: auto;
   }
   
   .homepage .button:hover {
     color: var(--secondary-color);
     background-color: var(--dark-main-color);
+  }
+
+  .homepage .card {
+    background-color: var(--main-color);
+    padding: 1rem;
+    text-align: center;
+    border-radius: 5px;
+    font-weight: bold;
+    color: white;
+    width: 85%;
+    margin: auto;
+  }
+  
+  .homepage .card p {
+    width: 70%;
+    margin: 2rem auto;
+    font-size: 1.25rem;
+  }
+
+  .homepage hr {
+    margin: 10rem;
   }

@@ -9,13 +9,13 @@
     color: var(--dark-main-color);
   }
   
-  .cards {
+  .pricing-page .cards {
     display: flex;
     justify-content: center;
     align-items: center;
   }
   
-  .card {
+  .pricing-page .card {
     width: 50%;
     background-color: var(--main-color);
     color: white;
@@ -24,14 +24,13 @@
     transition: all 0.3s ease;
   }
   
-  .card:hover {
+  .pricing-page .card:hover {
     transform: scale(1.1);
     background-color: var(--dark-main-color);
   }
 
-  .card-button {
+  .pricing-page .card-button {
     display: block;
-    width: 100%;
     background-color: var(--secondary-color);
     color: var(--main-color);
     padding: 10px;
@@ -42,7 +41,7 @@
     width: 30%;
   }
   
-  .card-button:hover {
+  .pricing-page .card-button:hover {
     background-color: var(--dark-secondary-color);
     color: white;
   }
