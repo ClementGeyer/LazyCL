@@ -1,6 +1,9 @@
 import './App.css';
-import Homepage from './Homepage/Homepage';
-import Coverletterpage from './Coverletterpage/Coverletterpage';
+import HomePage from './HomePage/HomePage';
+import PricingPage from './PricingPage/PricingPage';
+import ContactPage from './ContactPage/ContactPage';
+import Navigation from './Navigation/Navigation';
+import Footer from './Footer/Footer';
 import {BrowserRouter,Routes,Route} from "react-router-dom";
 
 function App() {
@@ -8,10 +11,13 @@ function App() {
     <div className="app">
       
       <BrowserRouter>
-      <Routes>
-        <Route exact path="/" element={<Homepage/>}/>
-        <Route exact path="/coverletter" element={<Coverletterpage/>}/>
-      </Routes>
+        <Navigation />
+        <Routes>
+          <Route exact path="/" element={<HomePage/>} />
+          <Route exact path="/pricing" element={<PricingPage/>} />
+          <Route exact path="/contact" element={<ContactPage/>} />
+        </Routes>
+        {/* <Footer/> */}
       </BrowserRouter>
     </div>
   );

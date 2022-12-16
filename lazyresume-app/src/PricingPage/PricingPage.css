@@ -1,0 +1,49 @@
+
+  .pricing-page {
+    color: var(--main-color);
+    font-size: var(--font-size);
+    background-color: white;
+  }
+  
+  .pricing-page h1 {
+    color: var(--dark-main-color);
+  }
+  
+  .cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .card {
+    width: 50%;
+    background-color: var(--main-color);
+    color: white;
+    padding: 20px;
+    margin: 6rem;
+    transition: all 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: scale(1.1);
+    background-color: var(--dark-main-color);
+  }
+
+  .card-button {
+    display: block;
+    width: 100%;
+    background-color: var(--secondary-color);
+    color: var(--main-color);
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    margin: 0 auto;
+    text-align: center;
+    width: 30%;
+  }
+  
+  .card-button:hover {
+    background-color: var(--dark-secondary-color);
+    color: white;
+  }
+  

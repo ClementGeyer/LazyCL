@@ -1,0 +1,23 @@
+.homepage{
+    width: 80%;
+    margin: auto;
+}
+
+.sitePresentation{
+    height: 50vh;
+    margin-top: 5rem;
+}
+
+.sitePresentation h1{
+    margin-bottom: 3rem;
+}
+
+.exampleLMGrid{
+    display: grid;
+    grid-template-columns: 33% 33% 33%;
+}
+
+.exampleLMImage img{
+    width: 60%;
+    margin: 2rem;
+}

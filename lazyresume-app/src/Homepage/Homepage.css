@@ -1,23 +1,62 @@
-.homepage{
-    width: 80%;
-    margin: auto;
-}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  .homepage {
+    padding: 2rem;
+    color: var(--main-color);
+  }
+  
+  .homepage h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .homepage p {
+    font-size: 1.6rem;
+    line-height: 1.5;
+  }
+  
+  .homepage a {
+    color: var(--main-color);
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  .homepage a:hover {
+    color: var(--secondary-color);
+  }
+  
+  .homepage .resume-pictures {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  
+  .homepage .resume-picture {
+    width: 48%;
+    padding: 1%;
+    box-sizing: border-box;
+  }
+  
+  .homepage .resume-picture img {
+    width: 75%;
+    height: auto;
+  }  
 
-.sitePresentation{
-    height: 50vh;
-    margin-top: 5rem;
-}
-
-.sitePresentation h1{
-    margin-bottom: 3rem;
-}
-
-.exampleLMGrid{
-    display: grid;
-    grid-template-columns: 33% 33% 33%;
-}
-
-.exampleLMImage img{
-    width: 60%;
-    margin: 2rem;
-}
+  .homepage .button {
+    display: inline-block;
+    padding: 1rem 1.6rem;
+    background-color: var(--main-color);
+    color: white;
+    border-radius: 10px;
+    font-size: 1.6rem;
+    text-decoration: none;
+  }
+  
+  .homepage .button:hover {
+    color: var(--secondary-color);
+    background-color: var(--dark-main-color);
+  }

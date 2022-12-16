@@ -1,44 +1,43 @@
-import './Homepage.css';
-import coverletter from '../images/coverlettertest.jpg'
-import { useNavigate } from "react-router-dom";
 import React from 'react';
+import './HomePage.css'
+import coverletter from '../images/coverlettertest.jpg'
+import { Link } from 'react-router-dom';
 
-
-function Homepage() {
-
-    let navigate = useNavigate(); 
-    const routeChange = () =>{ 
-        let path = `coverletter`; 
-        navigate(path);
-    }
+function HomePage() {
+  return (  
+    <div class="homepage">
+      <h1>Resume AI</h1>
+      <p>
+        We use artificial intelligence to write job resumes that stand out from the competition.
+      </p>
+      <Link to="/pricing" class="button">Get Started</Link>
   
-
-    return (
-        <div className="homepage">
-            <div className='sitePresentation'>
-                <h1>Tired of writing your cover letter ?</h1>
-                <p>Guide an AI through some simples steps to have a generated cover letter</p>
-                <button className='button' onClick={routeChange}>Get Started</button>
+        <div class="resume-pictures">
+            <div class="resume-picture">
+                <img src={coverletter}></img>
             </div>
-
-            <div className='examples'>
-                <h1>Want to see some examples ? Here's some of our AI generated cover letters</h1>
-                <div className='exampleLMGrid'>
-                    <div className="exampleLMImage"><img src={coverletter}></img></div>
-                    <div className="exampleLMImage"><img src={coverletter}></img></div>
-                    <div className="exampleLMImage"><img src={coverletter}></img></div>
-                    <div className="exampleLMImage"><img src={coverletter}></img></div>
-                    <div className="exampleLMImage"><img src={coverletter}></img></div>
-                    <div className="exampleLMImage"><img src={coverletter}></img></div>
-                </div>
+            <div class="resume-picture">
+                <img src={coverletter}></img>
             </div>
-
-            { /* job resume */ }
-            {/* <div className='templatePresentation'>
-                <h3>Pick through 100+ templates to match your style</h3>
-            </div> */}
+            <div class="resume-picture">
+                <img src={coverletter}></img>
+            </div>
+            <div class="resume-picture">
+                <img src={coverletter}></img>
+            </div>
         </div>
-    );
+    
+        <div class="recommendations">
+            <div class="recommendation">
+            <h2>Jane Doe</h2>
+            <p>
+                I was very impressed with the resume that Resume AI wrote for me. It highlighted my skills and experiences in a way that I never could have done on my own.
+            </p>
+            </div>
+        </div>
+    </div>
+  
+  );
 }
 
-export default Homepage;
+export default HomePage;
