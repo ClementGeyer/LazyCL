@@ -4,6 +4,7 @@ import coverletter from '../images/coverlettertest.jpg'
 import easytouse from '../images/easy-to-use.png'
 import inequality from '../images/inequality.png'
 import technology from '../images/technology.png'
+import openai from '../images/OpenAI_Logo.svg'
 import { Link } from 'react-router-dom';
 
 function HomePage() {
@@ -16,15 +17,18 @@ function HomePage() {
         <div className="icon-div">
             <div className="icon-container">
                 <img src={easytouse} className="icon"/>
-                <p className="icon-text">Our AI-generated cover letters make the job application process a breeze, with a user-friendly website that streamlines the customization and purchase process.</p>
+                <h3>Easy</h3>
+                <p className="icon-text">Our cover letters make the job application process a breeze, with a user-friendly website that streamlines the customization and purchase process.</p>
             </div>
             <div className="icon-container">
                 <img src={inequality} className="icon"/>
+                <h3>Unique</h3>
                 <p className="icon-text">With every generation, our cover letters become uniquely tailored to your needs, thanks to the power of artificial intelligence.</p>
             </div>
             <div className="icon-container">
                 <img src={technology} className="icon"/>
-                <p className="icon-text">Our AI-powered cover letter generator uses advanced algorithms to create highly personalized documents that stand out to potential employers."</p>
+                <h3>AI-Powered</h3>
+                <p className="icon-text">Our AI-powered cover letter generator uses advanced algorithms to create highly personalized documents that stand out to potential employers.</p>
             </div>
         </div>
 
@@ -37,6 +41,7 @@ function HomePage() {
       <hr/>
 
       <div className="card">
+        <img src={openai} className="openAIImg"/>
         <p>
           Are you tired of spending hours writing and editing your cover letter, only to end up with something that's mediocre at best? We've got the solution for you!
         </p>
