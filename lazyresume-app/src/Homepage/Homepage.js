@@ -1,12 +1,41 @@
 import React from 'react';
 import './HomePage.css'
 import coverletter from '../images/coverlettertest.jpg'
+import easytouse from '../images/easy-to-use.png'
+import inequality from '../images/inequality.png'
+import technology from '../images/technology.png'
 import { Link } from 'react-router-dom';
 
 function HomePage() {
   return (  
     <div class="homepage">
-      <h1>Resume AI</h1>
+        <h1>Resume AI</h1>
+
+        <h2>Get a professional cover letter in minutes with our AI-powered tool.</h2>
+
+        <div className="icon-div">
+            <div className="icon-container">
+                <img src={easytouse} className="icon"/>
+                <p className="icon-text">Our AI-generated cover letters make the job application process a breeze, with a user-friendly website that streamlines the customization and purchase process.</p>
+            </div>
+            <div className="icon-container">
+                <img src={inequality} className="icon"/>
+                <p className="icon-text">With every generation, our cover letters become uniquely tailored to your needs, thanks to the power of artificial intelligence.</p>
+            </div>
+            <div className="icon-container">
+                <img src={technology} className="icon"/>
+                <p className="icon-text">Our AI-powered cover letter generator uses advanced algorithms to create highly personalized documents that stand out to potential employers."</p>
+            </div>
+        </div>
+
+      {/* <img src="/lazyresume-app/src/HomePage/basicExample.gif"/> */}
+
+      <div className='buttonDiv'>
+        <Link to="/pricing" class="button">Get Started</Link>
+      </div>
+
+      <hr/>
+
       <div className="card">
         <p>
           Are you tired of spending hours writing and editing your cover letter, only to end up with something that's mediocre at best? We've got the solution for you!
@@ -17,10 +46,6 @@ function HomePage() {
         <p>
           So why wait? Take the first step towards your dream job and get started with Resume AI today!
         </p>
-      </div>
-
-      <div className='buttonDiv'>
-        <Link to="/pricing" class="button">Get Started</Link>
       </div>
 
       <hr/>

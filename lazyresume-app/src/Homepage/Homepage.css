@@ -7,11 +7,17 @@ body {
   .homepage {
     padding: 2rem;
     color: var(--main-color);
+    background-color: var(--light-secondary-color);
   }
   
   .homepage h1 {
     font-size: 2rem;
     margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .homepage h2{
+    font-size: 1.5rem;
     text-align: center;
   }
   
@@ -29,15 +35,7 @@ body {
   .homepage a:hover {
     color: var(--secondary-color);
   }
-  
-  :root {
-    --main-color: #4c4c4c;
-    --dark-main-color: #3a3a3a;
-    --secondary-color: #f1f4c6;
-    --dark-secondary-color: #959d56;
-    --font-size: 16px;
-  }
-  
+
   .homepage .resume-pictures {
     display: flex;
     flex-wrap: wrap;
@@ -90,7 +88,7 @@ body {
   .homepage .button {
     display: inline-block;
     padding: 1rem 1.6rem;
-    background-color: var(--main-color);
+    background-color: var(--secondary-color);
     color: white;
     border-radius: 10px;
     font-size: 1.6rem;
@@ -99,8 +97,8 @@ body {
   }
   
   .homepage .button:hover {
-    color: var(--secondary-color);
-    background-color: var(--dark-main-color);
+    color: white;
+    background-color: var(--dark-secondary-color);
   }
 
   .homepage .card {
@@ -122,4 +120,24 @@ body {
 
   .homepage hr {
     margin: 10rem;
+  }
+
+  .homepage .icon-div {
+    display: flex;
+    justify-content: space-around;
+    margin: 7rem 0;
+  }
+  
+  .homepage .icon-div .icon-container {
+    text-align: center;
+  }
+  
+  .homepage .icon-div .icon {
+    width: 5rem;
+    height: 5rem;
+  }
+  
+  .homepage .icon-div .icon-text {
+    font-size: .7rem;
+    margin: 4rem;
   }

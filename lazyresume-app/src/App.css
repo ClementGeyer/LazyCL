@@ -1,7 +1,8 @@
 :root {
   --main-color: #4c4c4c;
   --dark-main-color: #3a3a3a;
-  --secondary-color: #f1f4c6;
-  --dark-secondary-color: #959d56;
+  --light-secondary-color: #58b44333;
+  --secondary-color: #58b443;
+  --dark-secondary-color: #20632a;
   --font-size: 16px;
 }
