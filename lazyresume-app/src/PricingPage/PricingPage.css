@@ -2,11 +2,13 @@
   .pricing-page {
     color: var(--main-color);
     font-size: var(--font-size);
-    background-color: white;
+    padding: 2rem;
   }
   
   .pricing-page h1 {
-    color: var(--dark-main-color);
+    font-size: 2rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
   }
   
   .pricing-page .cards {
@@ -22,6 +24,11 @@
     padding: 20px;
     margin: 6rem;
     transition: all 0.3s ease;
+    border-radius: 2rem;
+    height: 20rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
   }
   
   .pricing-page .card:hover {

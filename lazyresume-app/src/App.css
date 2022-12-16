@@ -6,3 +6,7 @@
   --dark-secondary-color: #20632a;
   --font-size: 16px;
 }
+
+body{
+  background-color: var(--light-secondary-color);
+}

@@ -7,7 +7,6 @@ body {
   .homepage {
     padding: 2rem;
     color: var(--main-color);
-    background-color: var(--light-secondary-color);
   }
   
   .homepage h1 {
@@ -105,7 +104,7 @@ body {
     background-color: var(--main-color);
     padding: 1rem;
     text-align: center;
-    border-radius: 5px;
+    border-radius: 2rem;
     font-weight: bold;
     color: white;
     width: 85%;
