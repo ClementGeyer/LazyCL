@@ -8,9 +8,15 @@ function PricingPage() {
       <div className="cards">
         <div className="card">
             <div>
-                <h2>Premium</h2>
-                <p>$29.99 per resume</p>
-                <p>Includes advanced AI-powered resume writing</p>
+                <h2>1 cover letter</h2>
+                <p>
+                    <strike style={{color: 'red', marginBottom: '2rem'}}>$1.99</strike> 
+                    <br/>
+                    <strong>Launch promotion: <span style={{color: 'green'}}>$0.99</span></strong>
+                    <br/>
+                    
+                </p>
+                <p>Includes advanced AI-powered writing</p>
             </div>
             <div>
                 <button className='card-button'>Get Started</button>
@@ -18,9 +24,15 @@ function PricingPage() {
         </div>
         <div className="card">
             <div>
-                <h2>Premium</h2>
-                <p>$29.99 per resume</p>
-                <p>Includes advanced AI-powered resume writing</p>
+                <h2>5 cover letters</h2>
+                <p>
+                    <strike style={{color: 'red', marginBottom: '2rem'}}>$4.99</strike> 
+                    <br/>
+                    <strong>Launch promotion: <span style={{color: 'green'}}>$3.49</span></strong>
+                    <br/>
+                    
+                </p>
+                <p>Includes advanced AI-powered writing</p>
             </div>
             <div>
                 <button className='card-button'>Get Started</button>

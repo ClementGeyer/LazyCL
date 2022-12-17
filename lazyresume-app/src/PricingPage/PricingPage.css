@@ -18,7 +18,7 @@
   }
   
   .pricing-page .card {
-    width: 50%;
+    width: 40%;
     background-color: var(--main-color);
     color: white;
     padding: 20px;
@@ -29,6 +29,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-around;
+    text-align: center;
   }
   
   .pricing-page .card:hover {
@@ -39,13 +40,14 @@
   .pricing-page .card-button {
     display: block;
     background-color: var(--secondary-color);
-    color: var(--main-color);
+    color: white;
     padding: 10px;
     border: none;
     border-radius: 5px;
     margin: 0 auto;
     text-align: center;
     width: 30%;
+    cursor: pointer;
   }
   
   .pricing-page .card-button:hover {
