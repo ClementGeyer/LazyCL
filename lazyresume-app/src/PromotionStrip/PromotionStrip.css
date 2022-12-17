@@ -1,0 +1,27 @@
+.promotion-strip {
+    background-color: #FFC107;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .promotion-strip p {
+    margin: 0;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+  }
+  
+  .promotion-strip span {
+    color: green;
+  }
+
+  .promotion-strip .dismiss-button {
+    background-color: transparent;
+    border: none;
+    font-size: 20px;
+    position: absolute;
+    right: 20px;
+  }
+  
+  

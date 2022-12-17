@@ -4,6 +4,7 @@ import PricingPage from './PricingPage/PricingPage';
 import ContactPage from './ContactPage/ContactPage';
 import Navigation from './Navigation/Navigation';
 import Footer from './Footer/Footer';
+import PromotionStrip from './PromotionStrip/PromotionStrip';
 import {BrowserRouter,Routes,Route} from "react-router-dom";
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
     <div className="app">
       
       <BrowserRouter>
+        <PromotionStrip />
         <Navigation />
         <Routes>
           <Route exact path="/" element={<HomePage/>} />
