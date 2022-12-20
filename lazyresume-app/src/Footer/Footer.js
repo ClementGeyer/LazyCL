@@ -3,10 +3,10 @@ import './Footer.css';
 
 function Footer() {
   return (
-    <footer className="footer">
+    <div className="footer">
       <a href="/contact">Contact</a>
       <img src="/logo.png" alt="Logo" />
-    </footer>
+    </div>
   );
 }
 

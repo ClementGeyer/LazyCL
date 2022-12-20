@@ -19,7 +19,6 @@ function App() {
           <Route exact path="/pricing" element={<PricingPage/>} />
           <Route exact path="/contact" element={<ContactPage/>} />
         </Routes>
-        {/* <Footer/> */}
       </BrowserRouter>
     </div>
   );

@@ -6,9 +6,11 @@ import inequality from '../images/inequality.png'
 import technology from '../images/technology.png'
 import openai from '../images/OpenAI_Logo.svg'
 import { Link } from 'react-router-dom';
+import Footer from '../Footer/Footer';
 
 function HomePage() {
   return (  
+    <div>
     <div class="homepage">
         <h1>Resume AI</h1>
 
@@ -92,6 +94,10 @@ function HomePage() {
             </p>
             </div>
         </div>
+
+        </div>
+
+        <Footer/>
     </div>
   
   );
