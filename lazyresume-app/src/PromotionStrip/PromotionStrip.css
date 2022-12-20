@@ -7,21 +7,17 @@
   
   .promotion-strip p {
     margin: 0;
-    color: white;
+    color: var(--main-color);
     font-weight: bold;
     padding: 10px;
-  }
-  
-  .promotion-strip span {
-    color: green;
+    width: 100%;
   }
 
   .promotion-strip .dismiss-button {
     background-color: transparent;
     border: none;
     font-size: 20px;
-    position: absolute;
-    right: 20px;
+    cursor: pointer
   }
   
   
