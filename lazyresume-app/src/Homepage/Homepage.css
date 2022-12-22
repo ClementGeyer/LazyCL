@@ -43,41 +43,61 @@ body {
   }
   
   .homepage .resume-picture {
-    width: 30%;
-    padding: 1%;
-    box-sizing: border-box;
-    height: 250px;
-    overflow: hidden;
     position: relative;
+  }
+
+  .homepage .resume-picture img {
+    width: 17rem;
+  }
+
+  .homepage .modal img {
+    width: 40rem;
+    display: flex;
+    margin: auto;
+  }
+  
+  .homepage .button-preview {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--main-color);
+    background-color: var(--secondary-color);
+    font-size: var(--font-size);
+    height: 50px;
+    width: 150px;
+    border: none;
+    color: white;
+    border-radius: 10px;
     cursor: pointer;
   }
-  
-  .homepage .resume-picture img {
-    width: 100%;
-    height: auto;
-    transition: all 0.3s ease;
+
+  .homepage .button-preview:hover{
+    background-color: var(--dark-secondary-color);
+  }
+
+  .homepage .resume-picture:hover .button-preview{
+    display: block;
   }
   
-  .homepage .resume-picture img:active {
-    display: block;
-    top: 0;
-    left: 0;
+  .homepage .modal {
     position: fixed;
     z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
     overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
   }
   
-  .homepage .resume-picture .text {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    padding: 1rem;
-    font-size: 1.6rem;
-    text-align: center;
-  }  
+  .homepage .close-button:hover,
+  .homepage .close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+  }
 
   .homepage .buttonDiv {
     display: flex;

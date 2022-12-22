@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import './HomePage.css'
 import coverletter from '../images/coverlettertest.jpg'
 import easytouse from '../images/easy-to-use.png'
@@ -9,6 +9,40 @@ import { Link } from 'react-router-dom';
 import Footer from '../Footer/Footer';
 
 function HomePage() {
+
+  // Declare a state variable to store the modal visibility
+  const [modalVisible, setModalVisible] = useState(false);
+
+  // Declare a ref for the modal element
+  const modalRef = useRef(null);
+
+  // Define a function to show the modal
+  const showModal = () => {
+    setModalVisible(true);
+  };
+
+  // Define a function to hide the modal
+  const hideModal = () => {
+    setModalVisible(false);
+  };
+
+  // Add a click event listener to the document to check if the modal was clicked
+  useEffect(() => {
+    const handleClick = (event) => {
+      // Check if the target of the event is the modal element
+      if (event.target.id === "modal") {
+        // If it is, hide the modal
+        hideModal();
+      }
+    };
+
+    document.addEventListener("click", handleClick);
+
+    return () => {
+      document.removeEventListener("click", handleClick);
+    };
+  }, []);
+
   return (  
     <div>
     <div class="homepage">
@@ -59,30 +93,26 @@ function HomePage() {
   
       <div className="resume-pictures">
         <div className="resume-picture">
-          <img src={coverletter} alt="Resume written by AI" />
-          <div className="text">
-            Written by AI
-            <br />
-            Impressive quality
-          </div>
+          <button className='button-preview' onClick={showModal}>View</button>
+          <img src={coverletter} alt="Resume written by AI" /> 
         </div>
         <div className="resume-picture">
-          <img src={coverletter} alt="Resume written by AI" />
-          <div className="text">
-            Written by AI
-            <br />
-            Impressive quality
-          </div>
+          <button className='button-preview' onClick={showModal}>View</button>
+          <img src={coverletter} alt="Resume written by AI" /> 
         </div>
         <div className="resume-picture">
-          <img src={coverletter} alt="Resume written by AI" />
-          <div className="text">
-            Written by AI
-            <br />
-            Impressive quality
-          </div>
+          <button className='button-preview' onClick={showModal}>View</button>
+          <img src={coverletter} alt="Resume written by AI" /> 
         </div>
       </div>
+
+      {/* Render the modal if it is visible */}
+      {modalVisible && (
+        <div id="modal" className="modal" ref={modalRef}>
+          <img src={coverletter} alt="Resume written by AI" />
+        </div>
+      )}
+
 
       <hr/>
     
