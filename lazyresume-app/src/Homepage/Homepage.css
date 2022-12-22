@@ -44,9 +44,31 @@ body {
   
   .homepage .resume-picture {
     position: relative;
+    transition: transform 0.25s ease;
   }
 
-  .homepage .resume-picture img {
+  .homepage .resume-picture:hover {
+    transform: translateY(-10px);
+  }
+
+  .homepage .resumes-picture:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    opacity: 0;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 6px;
+  }
+
+  .resume-picture:hover img {
+    filter: blur(1px);
+  }
+
+  .homepage .resume-picture picture img {
     width: 17rem;
   }
 

@@ -93,16 +93,16 @@ function HomePage() {
   
       <div className="resume-pictures">
         <div className="resume-picture">
-          <button className='button-preview' onClick={showModal}>View</button>
-          <img src={coverletter} alt="Resume written by AI" /> 
+          <picture> <img src={coverletter} /> </picture>
+          <button className='button-preview' onClick={showModal}>View</button>   
         </div>
         <div className="resume-picture">
+          <picture> <img src={coverletter} /> </picture>
           <button className='button-preview' onClick={showModal}>View</button>
-          <img src={coverletter} alt="Resume written by AI" /> 
         </div>
         <div className="resume-picture">
+          <picture> <img src={coverletter} /> </picture>
           <button className='button-preview' onClick={showModal}>View</button>
-          <img src={coverletter} alt="Resume written by AI" /> 
         </div>
       </div>
 
