@@ -3,6 +3,7 @@
     text-align: center;
     display: flex;
     flex-direction: row;
+    max-height: 5rem;
   }
   
   .promotion-strip p {
@@ -17,7 +18,7 @@
     background-color: transparent;
     border: none;
     font-size: 20px;
-    cursor: pointer
+    cursor: pointer;
+    color: var(--main-color);
   }
-  
   

@@ -7,6 +7,7 @@ import technology from '../images/technology.png'
 import openai from '../images/OpenAI_Logo.svg'
 import { Link } from 'react-router-dom';
 import Footer from '../Footer/Footer';
+import lettervisual from '../images/letter-visual.png'
 
 function HomePage() {
 

@@ -1,0 +1,31 @@
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Set the background color using the --secondary-color variable */
+    background-color: var(--secondary-color);
+    padding: 20px;
+  }
+  
+  .modal form {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .modal label {
+    margin-bottom: 10px;
+  }
+  
+  .modal input {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: var(--font-size);
+  }
+  
+  .modal button[type="submit"] {
+    background-color: var(--main-color);
+    color: white;
+   
+  }  
