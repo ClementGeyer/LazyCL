@@ -8,6 +8,7 @@ function Navigation() {
       <ul>
         <li><Link to="/">Home</Link></li>
         <li><Link to="/pricing">Pricing</Link></li>
+        <li><Link to="/generate">Generate</Link></li>
       </ul>
     </nav>
   );
