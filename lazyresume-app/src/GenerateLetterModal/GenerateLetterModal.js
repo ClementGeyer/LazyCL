@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
-import './GenerateLetter.css';
+import './GenerateLetterModal.css';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
 const GenerateLetterModal = () => { 
     const [modalVisible, setModalVisible] = useState(false);
@@ -122,12 +123,12 @@ const GenerateLetterModal = () => {
                     )}
                     { 
                         step < 2 && <button onClick={handleNext} className="button-next">
-                            {/* <img src={rightArrow} alt="Next step" /> */}
+                            <FontAwesomeIcon icon="arrow-right" />
                         </button> 
                     }
                     {
                         //onclick generateletter
-                        step === 2 && <button className="button-next">
+                        step === 2 && <button className="button-generate">
                             Generate Letter
                         </button> 
                     }

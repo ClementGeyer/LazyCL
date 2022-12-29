@@ -7,8 +7,14 @@ import GenerateLetter from './GenerateLetter/GenerateLetter';
 import Footer from './Footer/Footer';
 import PromotionStrip from './PromotionStrip/PromotionStrip';
 import {BrowserRouter,Routes,Route} from "react-router-dom";
+import ReactDOM from 'react-dom'
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 
 function App() {
+
+  library.add(faArrowRight)
+
   return (
     <div className="app">
       

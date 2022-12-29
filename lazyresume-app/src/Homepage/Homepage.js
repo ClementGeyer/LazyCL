@@ -47,7 +47,7 @@ function HomePage() {
 
   return (  
     <div>
-    <div class="homepage">
+    <div className="homepage">
         <h1>Resume AI</h1>
 
         <h2>Get a professional cover letter in minutes with our AI-powered tool.</h2>
@@ -116,14 +116,14 @@ function HomePage() {
 
       <hr/>
     
-        <div class="recommendations">
+        {/* <div class="recommendations">
             <div class="recommendation">
             <h2>Jane Doe</h2>
             <p>
                 I was very impressed with the resume that Resume AI wrote for me. It highlighted my skills and experiences in a way that I never could have done on my own.
             </p>
             </div>
-        </div>
+        </div> */}
 
         </div>
 
