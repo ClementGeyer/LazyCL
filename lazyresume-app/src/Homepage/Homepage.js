@@ -8,6 +8,7 @@ import openai from '../images/OpenAI_Logo.svg'
 import { Link } from 'react-router-dom';
 import Footer from '../Footer/Footer';
 import lettervisual from '../images/letter-visual.png'
+import GenerateLetterModal from '../GenerateLetterModal/GenerateLetterModal';
 
 function HomePage() {
 
@@ -71,9 +72,7 @@ function HomePage() {
 
       {/* <img src="/lazyresume-app/src/HomePage/basicExample.gif"/> */}
 
-      <div className='buttonDiv'>
-        <Link to="/pricing" class="button">Get Started</Link>
-      </div>
+      <GenerateLetterModal />
 
       <hr/>
 

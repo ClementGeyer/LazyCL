@@ -1,0 +1,66 @@
+.generateLetterModal .generate-modal {
+    position: fixed;
+    z-index: 3;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  
+  .generateLetterModal .generate-modal .generate-modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    height: 70%;
+    background-color: var(--light-secondary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+  }
+  
+  .generateLetterModal .loading-bar {
+    width: 50%;
+    height: 10px;
+    background-color: var(--dark-secondary-color);
+    border-radius: 5px 5px 0 0;
+    transition: width 0.5s ease-in-out;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+  }
+  
+  .generateLetterModal .generate-modal button {
+    margin-top: 20px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s ease-in-out;
+  }
+  
+  .generateLetterModal .generate-modal button:hover {
+    background-color: var(--dark-secondary-color);
+  }
+  
+  .generateLetterModal .generate-modal button:active {
+    transform: translate(0, 2px);
+  }
+  
+  
+  /* Add this class to the body element when the modal is visible */
+.no-scroll {
+    overflow: hidden;
+  }
+  
