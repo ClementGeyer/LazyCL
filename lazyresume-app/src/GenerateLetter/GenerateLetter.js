@@ -1,9 +1,11 @@
 import { Configuration, OpenAIApi } from "openai";
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
+import { Page, Text, View, Document, StyleSheet, PDFViewer, PDFDownloadLink } from '@react-pdf/renderer';
+
 
 function GenerateLetter() {
 
-    const [letter, setLetter] = useState("");
+    const [letters, setLetters] = useState([]);
 
     const configuration = new Configuration({
         apiKey: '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',
@@ -11,26 +13,80 @@ function GenerateLetter() {
 
     const openai = new OpenAIApi(configuration);
 
+    // Create styles
+    const styles = StyleSheet.create({
+        page: {
+        flexDirection: 'row',
+        backgroundColor: '#E4E4E4'
+        },
+        section: {
+        margin: 10,
+        padding: 10,
+        flexGrow: 1
+        }
+    });
+
+    // Create Document Component
+    const CreatePDF = (letter) => (
+        <Document>
+            <Page size="A4" style={styles.page}>
+                <View style={styles.section}>
+                <Text>{letter.letter.text}</Text>
+                </View>
+            </Page>
+        </Document>
+    );
+
     const generateLetter = async () => {
         const res = await openai.createCompletion(
             {
                 model: "text-davinci-003",
                 prompt: "Create a cover letter for a web developper",
                 n: 3,
-                max_tokens: 3000,
+                //max_tokens: 200,
                 
             },
         );
-        console.log(res);
-        setLetter(res.data.choices[0].text)
+        setLetters(res.data.choices);
     };
 
     return(
         <div>
             <button onClick={generateLetter}>Generate letter</button>
-            {
-                letter ? <p>{letter}</p> : <></>
+            {  
+                letters.length > 0
+                ?   <div>
+                        <div>
+                            <PDFViewer>
+                                <CreatePDF letter={letters[0]} />
+                            </PDFViewer>
+                            <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
+                                {({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
+                            </PDFDownloadLink>
+                        </div>
+                        <div>
+                            <PDFViewer>
+                                <CreatePDF letter={letters[1]}/>
+                            </PDFViewer>
+                            <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
+                                {({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
+                            </PDFDownloadLink>
+                        </div>
+                        <div>
+                            <PDFViewer>
+                                <CreatePDF letter={letters[2]} />
+                            </PDFViewer>
+                            <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
+                                {({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
+                            </PDFDownloadLink>
+                        </div>
+                    </div>
+                :   <></>
             }
+            
+                
+            
+            
         </div>
     );
 }
