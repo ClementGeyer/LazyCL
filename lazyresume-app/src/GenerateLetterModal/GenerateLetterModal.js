@@ -3,7 +3,7 @@ import './GenerateLetter.css';
 
 const GenerateLetterModal = () => { 
     const [modalVisible, setModalVisible] = useState(false);
-    const [step, setStep] = useState(1);
+    const [step, setStep] = useState(0);
     const [formData, setFormData] = useState({
         companyAddress: '',
         companyName: '',
@@ -15,7 +15,7 @@ const GenerateLetterModal = () => {
         userFirstName: '',
     });
 
-    const startGeneration = () => {
+    const showModal = () => {
         document.body.classList.add('no-scroll');
         setModalVisible(true);
     };
@@ -23,7 +23,22 @@ const GenerateLetterModal = () => {
     const closeModal = () => {
         document.body.classList.remove('no-scroll');
         setModalVisible(false);
+        resetFormData();
     };
+
+    const resetFormData = () => {
+        setFormData({
+            companyAddress: '',
+            companyName: '',
+            employerName: '',
+            employerFirstName: '',
+            jobTitle: '',
+            jobDescription: '',
+            userName: '',
+            userFirstName: '',
+        })
+        setStep(0);
+    }
 
     const handleInputChange = (event) => {
         const {name, value} = event.target;
@@ -43,72 +58,79 @@ const GenerateLetterModal = () => {
 
     return (
         <div className="generateLetterModal">
-        <button className="button" onClick={startGeneration}>
+        <button className="button" onClick={showModal}>
             Generate cover letter
         </button>
         {modalVisible && (
             <div className="generate-modal">
                 <div className="generate-modal-content">
                     <div className="loading-bar" style={{ width: `${(step / 3) * 100}%` }} />
-                    {step === 1 && (
+                    <button onClick={closeModal} className="button-close">&times;</button>
+                    {step === 0 && (
                     <>
                         <input
-                        type="text"
-                        placeholder="Company address"
-                        value={formData.companyAddress}
-                        onChange={(e) => handleInputChange(e)}
+                            type="text"
+                            placeholder="Company address"
+                            value={formData.companyAddress}
+                            onChange={(e) => handleInputChange(e)}
                         />
                         <input
-                        type="text"
-                        placeholder="Company name"
-                        value={formData.companyName}
-                        onChange={(e) => handleInputChange(e)}
+                            type="text"
+                            placeholder="Company name"
+                            value={formData.companyName}
+                            onChange={(e) => handleInputChange(e)}
                         />
                         <input
-                        type="text"
-                        placeholder="Employer name"
-                        value={formData.employerName}
-                        onChange={(e) => handleInputChange(e)}
+                            type="text"
+                            placeholder="Employer name"
+                            value={formData.employerName}
+                            onChange={(e) => handleInputChange(e)}
                         />
                     </>
                     )}
-                    {/* {step === 2 && (
-                        <form className="step2-form">
-                            <label htmlFor="jobTitle">Job Title:</label>
-                            <input type="text" id="jobTitle" value={jobTitle} onChange={handleChange} />
-                            <label htmlFor="jobDescription">Job Description:</label>
-                            <textarea id="jobDescription" value={jobDescription} onChange={handleChange} />
-                            <button type="button" onClick={handleNext}>Next</button>
-                        </form>
+                    {step === 1 && (
+                        <>
+                            <input
+                                type="text"
+                                placeholder="Job title"
+                                value={formData.jobTitle}
+                                onChange={(e) => handleInputChange(e)}
+                            />
+                            <input
+                                type="text"
+                                placeholder="Job description"
+                                value={formData.companyName}
+                                onChange={(e) => handleInputChange(e)}
+                            />
+                        </>
                     )}
-                    {step === 3 && (
-                        <form className="form" onSubmit={handleSubmit}>
-                            <label className="form-label">Your name:</label>
+                    {step === 2 && (
+                        <>
                             <input
-                            className="form-input"
-                            type="text"
-                            name="name"
-                            value={name}
-                            onChange={handleChange}
+                                type="text"
+                                placeholder="Your name"
+                                value={formData.name}
+                                onChange={(e) => handleInputChange(e)}
                             />
-                            <label className="form-label">Your first name:</label>
                             <input
-                            className="form-input"
-                            type="text"
-                            name="firstName"
-                            value={firstName}
-                            onChange={handleChange}
+                                type="text"
+                                placeholder="Your first name"
+                                value={formData.firstname}
+                                onChange={(e) => handleInputChange(e)}
                             />
-                            <div className="form-button-container">
-                            <button className="form-button" type="submit">
-                                Generate cover letter
-                            </button>
-                            </div>
-                        </form>
-                    )} */}
-                    <button onClick={handleNext} className="next-button">
-                        {/* <img src={rightArrow} alt="Next step" /> */}
-                    </button>
+                        </>
+                    )}
+                    { 
+                        step < 2 && <button onClick={handleNext} className="button-next">
+                            {/* <img src={rightArrow} alt="Next step" /> */}
+                        </button> 
+                    }
+                    {
+                        //onclick generateletter
+                        step === 2 && <button className="button-next">
+                            Generate Letter
+                        </button> 
+                    }
                 </div>
             </div>
         )}
