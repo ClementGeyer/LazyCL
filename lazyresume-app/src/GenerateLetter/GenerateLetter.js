@@ -16,13 +16,12 @@ function GenerateLetter() {
             {
                 model: "text-davinci-003",
                 prompt: "Create a cover letter for a web developper",
-                size: '1000'
-                // `maxContentLength` defines the max size of the http response content in bytes allowed in node.js
-                //maxContentLength: 2000,
+                n: 3,
+                max_tokens: 3000,
                 
             },
         );
-        console.log(res.data.choices[0].text)
+        console.log(res);
         setLetter(res.data.choices[0].text)
     };
 
