@@ -1,0 +1,4 @@
+.generateLetter .letters-content{
+    display: flex;
+    flex-direction: row;
+}

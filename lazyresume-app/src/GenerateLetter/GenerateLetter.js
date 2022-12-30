@@ -1,9 +1,9 @@
 import { Configuration, OpenAIApi } from "openai";
 import React, { useState } from 'react';
 import { Page, Text, View, Document, StyleSheet, PDFViewer, PDFDownloadLink } from '@react-pdf/renderer';
+import './GenerateLetter.css'
 
-
-function GenerateLetter() {
+const GenerateLetter = ({setStep, step}) => {
 
     const [letters, setLetters] = useState([]);
 
@@ -38,6 +38,7 @@ function GenerateLetter() {
     );
 
     const generateLetter = async () => {
+        setStep(3)
         const res = await openai.createCompletion(
             {
                 model: "text-davinci-003",
@@ -51,11 +52,11 @@ function GenerateLetter() {
     };
 
     return(
-        <div>
-            <button onClick={generateLetter}>Generate letter</button>
+        <div className="generateLetter">
+            { step === 2 && <button onClick={generateLetter} className="button-generate">Generate letter</button>}
             {  
                 letters.length > 0
-                ?   <div>
+                ?   <div className="letters-content">
                         <div>
                             <PDFViewer>
                                 <CreatePDF letter={letters[0]} />
