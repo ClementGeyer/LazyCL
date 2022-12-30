@@ -68,57 +68,70 @@ const GenerateLetterModal = () => {
                     <div className="loading-bar" style={{ width: `${(step / 3) * 100}%` }} />
                     <button onClick={closeModal} className="button-close">&times;</button>
                     {step === 0 && (
-                    <>
-                        <input
-                            type="text"
-                            placeholder="Company address"
-                            value={formData.companyAddress}
-                            onChange={(e) => handleInputChange(e)}
-                        />
-                        <input
-                            type="text"
-                            placeholder="Company name"
-                            value={formData.companyName}
-                            onChange={(e) => handleInputChange(e)}
-                        />
-                        <input
-                            type="text"
-                            placeholder="Employer name"
-                            value={formData.employerName}
-                            onChange={(e) => handleInputChange(e)}
-                        />
-                    </>
+                        <>
+                            <h2>Company informations</h2>
+                            <div className="form-fields">
+                                <label htmlFor="companyAddress">Company address</label>
+                                <input
+                                type="text"
+                                id="companyAddress"
+                                value={formData.companyAddress}
+                                onChange={(e) => handleInputChange(e)}
+                                />
+                                <label htmlFor="companyName">Company name</label>
+                                <input
+                                type="text"
+                                id="companyName"
+                                value={formData.companyName}
+                                onChange={(e) => handleInputChange(e)}
+                                />
+                                <label htmlFor="employerName">Employer name</label>
+                                <input
+                                type="text"
+                                id="employerName"
+                                value={formData.employerName}
+                                onChange={(e) => handleInputChange(e)}
+                                />
+                            </div>
+                        </>
                     )}
                     {step === 1 && (
                         <>
-                            <input
+                            <h2>Job informations</h2>
+                            <div className="form-fields">
+                                <label htmlFor="jobTitle">Job title</label>
+                                <input
                                 type="text"
-                                placeholder="Job title"
+                                id="jobTitle"
                                 value={formData.jobTitle}
                                 onChange={(e) => handleInputChange(e)}
-                            />
-                            <input
-                                type="text"
-                                placeholder="Job description"
-                                value={formData.companyName}
+                                />
+                                <label htmlFor="jobDescription">Job description</label>
+                                <textarea
+                                id="jobDescription"
+                                value={formData.jobDescription}
                                 onChange={(e) => handleInputChange(e)}
-                            />
-                        </>
+                                />
+                            </div>        
+                        </>              
                     )}
                     {step === 2 && (
                         <>
-                            <input
+                            <h2>Your informations</h2>
+                            <div className="form-fields">
+                                <label htmlFor="jobTitle">Your name</label>
+                                <input
                                 type="text"
-                                placeholder="Your name"
                                 value={formData.name}
                                 onChange={(e) => handleInputChange(e)}
                             />
-                            <input
+                                <label htmlFor="jobDescription">Your first name</label>
+                                <input
                                 type="text"
-                                placeholder="Your first name"
                                 value={formData.firstname}
                                 onChange={(e) => handleInputChange(e)}
                             />
+                            </div>   
                         </>
                     )}
                     { 

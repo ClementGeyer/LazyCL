@@ -92,6 +92,60 @@
   .generateLetterModal .generate-modal .button-generate:active  {
     transform: translate(0, 2px);
   }
+
+  .generateLetterModal .input-container {
+    display: flex;
+    flex-direction: column;
+    margin: 17px 0;
+    width: 70%;
+  }
+  
+  .generateLetterModal .input-container label {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: white;
+  }
+  
+  .generateLetterModal .input-container input {
+    font-size: 18px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  
+  .generateLetterModal .form-fields {
+    display: flex;
+    flex-direction: column;
+    margin: 20px 0;
+    width: 70%;
+  }
+  
+  .generateLetterModal .form-fields label {
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  
+  .generateLetterModal .form-fields input,
+  .generateLetterModal .form-fields textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 30px;
+  }
+  
+  .generateLetterModal .form-fields textarea {
+    min-height: 100px;
+  }
+  
+  .generateLetterModal .form-fields input:focus,
+  .generateLetterModal .form-fields textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+  }
   
   
   /* Add this class to the body element when the modal is visible */
