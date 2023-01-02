@@ -6,6 +6,7 @@ import './GenerateLetter.css'
 const GenerateLetter = ({setStep, step}) => {
 
     const [letters, setLetters] = useState([]);
+    const [hasPayed, setHasPayed] = useState();
 
     const configuration = new Configuration({
         apiKey: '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',
@@ -16,13 +17,13 @@ const GenerateLetter = ({setStep, step}) => {
     // Create styles
     const styles = StyleSheet.create({
         page: {
-        flexDirection: 'row',
-        backgroundColor: '#E4E4E4'
+            flexDirection: 'row',
+            border: 'none'
         },
         section: {
-        margin: 10,
-        padding: 10,
-        flexGrow: 1
+            margin: 10,
+            padding: 10,
+            flexGrow: 1
         }
     });
 
@@ -53,7 +54,9 @@ const GenerateLetter = ({setStep, step}) => {
 
     return(
         <div className="generateLetter">
-            { step === 2 && <button onClick={generateLetter} className="button-generate">Generate letter</button>}
+
+            <h2>Your cover letters</h2>
+            { step === 2 && <button onClick={generateLetter} className="button-generate">Generate letter</button>}     
             {  
                 letters.length > 0
                 ?   <div className="letters-content">
@@ -61,33 +64,32 @@ const GenerateLetter = ({setStep, step}) => {
                             <PDFViewer>
                                 <CreatePDF letter={letters[0]} />
                             </PDFViewer>
-                            <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
+                            { hasPayed && <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
                                 {({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
-                            </PDFDownloadLink>
+                            </PDFDownloadLink> }
                         </div>
                         <div>
                             <PDFViewer>
                                 <CreatePDF letter={letters[1]}/>
                             </PDFViewer>
-                            <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
+                            { hasPayed && <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
                                 {({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
-                            </PDFDownloadLink>
+                            </PDFDownloadLink> }
                         </div>
                         <div>
                             <PDFViewer>
                                 <CreatePDF letter={letters[2]} />
                             </PDFViewer>
-                            <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
+                            { hasPayed && <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
                                 {({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
-                            </PDFDownloadLink>
+                            </PDFDownloadLink> }
                         </div>
                     </div>
                 :   <></>
             }
-            
-                
-            
-            
+            <button onClick={() => window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank')} className="button-pay">
+                $0.99 to download letters
+            </button> 
         </div>
     );
 }
