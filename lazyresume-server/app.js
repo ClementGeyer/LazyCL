@@ -1,42 +1,35 @@
-const http = require('http');
-
-const hostname = '127.0.0.1';
-const port = 3001;
-
-const
-	express = require('express'),
-	bodyParser = require('body-parser');
+const express = require('express');
 
 const app = require('express')();
 
+const cors = require('cors');
+
 const stripe = require('stripe')('sk_test_51MJMyZEod1kaz3ppO5jS4meDB2oAw0SCYDSVNbRUWkWUF3ceyLa5iJBM1JKoI60uBN617EwWprInH7T5Sv80g1Nt00Kxn4qMT4');
 
-app.use(bodyParser.json());
-
-const payment = {
-	get_payment: async(req, res, next) => {
-		const paymentintent = await stripe.paymentIntents.create({
-            amount: 1099,
-            currency: 'usd',
-            payment_method_types: ['card'],
-        })
-        console.log(paymentintent);
-	},
+var corsOptions = {
+    origin: 'http://localhost:3000',
+    optionsSuccessStatus: 200, // For legacy browser support
+    methods: "GET, PUT"
 }
 
-app.get('/getpayment', payment.get_payment);
+app.use(cors(corsOptions));
 
-app.use((err, req, res, next) => {
-	if (err.status === undefined) {
-		return res.status(500).send(err.message);
-	} else {
-		return res.status(err.status).send(err.message);
-	}
-});
+const processPayment = async (user, card) => {
+    try {
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: 1250,
+        currency: 'usd',
+      });
+      return paymentIntent;
+    } catch (error) {
+      console.error(error);
+    }
+};
+
+app.get('/secret', async (req, res) => {
+    const intent = await processPayment()
+    res.json({client_secret: intent.client_secret});
+  });
 
 // launch server
-const server = app.listen(3001, () => {
-	const host = server.address().address;
-	const port = server.address().port;
-	console.log('App listening at http://%s:%s', host, port);
-});
+const server = app.listen(3001);

@@ -52,17 +52,29 @@ const GenerateLetter = ({setStep, step}) => {
         setLetters(res.data.choices);
     };
 
-    const payment = async () => {
-        window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank');
+    // (async () => {
+    //     const response = await fetch('/secret');
+    //     const {client_secret: clientSecret} = await response.json();
+    //     // Call stripe.confirmCardPayment() with the client secret.
+    //   })();
 
-        const res = await fetch('http://localhost:3001/secret');
-        console.log(res);
+    const payment = async() => {
+        //window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank');
+        const response = await fetch('http://localhost:3001/secret', { 
+            mode: 'cors',
+            headers: {
+                'Access-Control-Allow-Origin':'*'
+            }
+        });
+        const json = await response.json();
+        // const {client_secret: clientSecret} = response;
+        console.log(json)
     };
 
     return(
         <div className="generateLetter">
 
-            <h2>Your cover letters</h2>
+            { step === 3 && <h2>Your cover letters</h2> }
             { step === 2 && <button onClick={generateLetter} className="button-generate">Generate letter</button>}     
             {  
                 letters.length > 0
@@ -94,9 +106,9 @@ const GenerateLetter = ({setStep, step}) => {
                     </div>
                 :   <></>
             }
-            <button onClick={payment} className="button-pay">
+            {step === 3 && <button onClick={payment} className="button-pay">
                 $0.99 to download letters
-            </button> 
+            </button> }
         </div>
     );
 }
