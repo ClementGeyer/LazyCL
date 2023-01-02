@@ -52,6 +52,13 @@ const GenerateLetter = ({setStep, step}) => {
         setLetters(res.data.choices);
     };
 
+    const payment = async () => {
+        window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank');
+
+        const res = await fetch('http://localhost:3001/secret');
+        console.log(res);
+    };
+
     return(
         <div className="generateLetter">
 
@@ -87,7 +94,7 @@ const GenerateLetter = ({setStep, step}) => {
                     </div>
                 :   <></>
             }
-            <button onClick={() => window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank')} className="button-pay">
+            <button onClick={payment} className="button-pay">
                 $0.99 to download letters
             </button> 
         </div>

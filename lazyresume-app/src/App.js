@@ -16,10 +16,7 @@ function App() {
   library.add(faArrowRight)
 
   return (
-    <div className="app">
-
-      
-      
+    <div className="app"> 
       <BrowserRouter>
         <PromotionStrip />
         <Navigation />
