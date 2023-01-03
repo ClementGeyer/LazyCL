@@ -160,3 +160,10 @@
   display: flex;
   justify-content: center;
 }
+
+.generateLetterModal .errorMessage {
+  color: red;
+  font-size: 12px;
+  align-self: baseline;
+  margin-left: 1rem;
+}

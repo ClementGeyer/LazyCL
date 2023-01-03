@@ -1,14 +1,15 @@
 .generateLetter {
-    height: 80%;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: space-around;
     align-items: center;
 }
 
 .generateLetter .letters-content{
     display: flex;
     flex-direction: row;
+    height: 10rem;
 }
 
 .generateLetter h2 {

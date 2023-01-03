@@ -2,10 +2,13 @@ import React, {useState} from 'react';
 import './GenerateLetterModal.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import GenerateLetter from '../GenerateLetter/GenerateLetter'
+import { Configuration, OpenAIApi } from "openai";
 
 const GenerateLetterModal = () => { 
     const [modalVisible, setModalVisible] = useState(false);
     const [step, setStep] = useState(0);
+    const [errorMessageVisible, setErrorMessageVisible] = useState(false);
+    const [letters, setLetters] = useState([]);
     const [formData, setFormData] = useState({
         companyAddress: '',
         companyName: '',
@@ -16,6 +19,12 @@ const GenerateLetterModal = () => {
         userName: '',
         userFirstName: '',
     });
+
+    const configuration = new Configuration({
+        apiKey: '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',
+    });
+
+    const openai = new OpenAIApi(configuration);
 
     const showModal = () => {
         document.body.classList.add('no-scroll');
@@ -33,33 +42,65 @@ const GenerateLetterModal = () => {
             companyAddress: '',
             companyName: '',
             employerName: '',
-            employerFirstName: '',
             jobTitle: '',
             jobDescription: '',
             userName: '',
             userFirstName: '',
         })
         setStep(0);
+        setErrorMessageVisible(false);
     }
 
     const handleInputChange = (event) => {
-        const {name, value} = event.target;
+        const {id, value} = event.target;
         setFormData((prevFormData) => ({
-        ...prevFormData,
-        [name]: value,
+            ...prevFormData,
+            [id]: value,
         }));
     };
 
     const handleNext = () => {
-        // switch (step) {
-        //     case value:
-                
-        //         break;
-        
-        //     default:
-        //         break;
-        // }
-        setStep(step + 1);
+        switch (step) {
+            case 0:
+                if(formData.companyAddress && formData.companyName && formData.employerName){
+                    setStep(step + 1);
+                    setErrorMessageVisible(false);
+                }
+                else
+                    setErrorMessageVisible(true);
+                break;
+            case 1:
+                if(formData.companyAddress && formData.companyName && formData.employerName && formData.jobTitle && formData.jobDescription){
+                    setStep(step + 1);
+                    setErrorMessageVisible(false);
+                }
+                else
+                    setErrorMessageVisible(true);
+                break;
+            case 2:
+                if(formData.companyAddress && formData.companyName && formData.employerName && formData.jobTitle && formData.jobDescription && formData.userName && formData.userFirstName){
+                    setStep(step + 1);
+                    generateLetter();
+                    setErrorMessageVisible(false);
+                }
+                else
+                    setErrorMessageVisible(true);
+                break;
+            default:
+                break;
+        }
+    };
+
+    const generateLetter = async () => {
+        const res = await openai.createCompletion(
+            {
+                model: "text-davinci-003",
+                prompt: "Create a cover letter for a web developper",
+                n: 3,
+                //max_tokens: 200,
+            },
+        );
+        setLetters(res.data.choices);
     };
 
     return (
@@ -76,6 +117,7 @@ const GenerateLetterModal = () => {
                             <div className="loading-bar" style={{ width: `${(step / 3) * 100}%` }} />
                         </div>
                         <button onClick={closeModal} className="button-close">&times;</button>
+                        { errorMessageVisible && <p className='errorMessage'>Please make sure you have filled in all the information requested !</p> }
                         {step === 0 && (
                             <>
                                 <div className='generate-modal-titles'>
@@ -85,75 +127,82 @@ const GenerateLetterModal = () => {
                                 <div className="form-fields">
                                     <label htmlFor="companyAddress">Company address</label>
                                     <input
-                                    type="text"
-                                    id="companyAddress"
-                                    value={formData.companyAddress}
-                                    onChange={(e) => handleInputChange(e)}
+                                        type="text"
+                                        id="companyAddress"
+                                        value={formData.companyAddress}
+                                        onChange={(e) => handleInputChange(e)}
                                     />
                                     <label htmlFor="companyName">Company name</label>
                                     <input
-                                    type="text"
-                                    id="companyName"
-                                    value={formData.companyName}
-                                    onChange={(e) => handleInputChange(e)}
+                                        type="text"
+                                        id="companyName"
+                                        value={formData.companyName}
+                                        onChange={(e) => handleInputChange(e)}
                                     />
                                     <label htmlFor="employerName">Employer name</label>
                                     <input
-                                    type="text"
-                                    id="employerName"
-                                    value={formData.employerName}
-                                    onChange={(e) => handleInputChange(e)}
+                                        type="text"
+                                        id="employerName"
+                                        value={formData.employerName}
+                                        onChange={(e) => handleInputChange(e)}
                                     />
                                 </div>
                             </>
                         )}
                         {step === 1 && (
                             <>
-                                <h2>Job informations</h2>
+                                <div className='generate-modal-titles'>
+                                    <h2>Step 2/3</h2>
+                                    <h2>Job informations</h2>
+                                </div>
                                 <div className="form-fields">
                                     <label htmlFor="jobTitle">Job title</label>
                                     <input
-                                    type="text"
-                                    id="jobTitle"
-                                    value={formData.jobTitle}
-                                    onChange={(e) => handleInputChange(e)}
+                                        type="text"
+                                        id="jobTitle"
+                                        value={formData.jobTitle}
+                                        onChange={(e) => handleInputChange(e)}
                                     />
                                     <label htmlFor="jobDescription">Job description</label>
                                     <textarea
-                                    id="jobDescription"
-                                    value={formData.jobDescription}
-                                    onChange={(e) => handleInputChange(e)}
+                                        id="jobDescription"
+                                        value={formData.jobDescription}
+                                        onChange={(e) => handleInputChange(e)}
                                     />
                                 </div>        
                             </>              
                         )}
                         {step === 2 && (
                             <>
-                                <h2>Your informations</h2>
+                                <div className='generate-modal-titles'>
+                                    <h2>Step 3/3</h2>
+                                    <h2>Your informations</h2>
+                                </div>
                                 <div className="form-fields">
-                                    <label htmlFor="jobTitle">Your name</label>
+                                    <label htmlFor="userName">Your name</label>
                                     <input
-                                    type="text"
-                                    value={formData.name}
-                                    onChange={(e) => handleInputChange(e)}
-                                />
-                                    <label htmlFor="jobDescription">Your first name</label>
+                                        type="text"
+                                        id="userName"
+                                        value={formData.userName}
+                                        onChange={(e) => handleInputChange(e)}
+                                    />
+                                    <label htmlFor="userFirstName">Your first name</label>
                                     <input
-                                    type="text"
-                                    value={formData.firstname}
-                                    onChange={(e) => handleInputChange(e)}
-                                />
+                                        type="text"
+                                        id="userFirstName"
+                                        value={formData.userFirstName}
+                                        onChange={(e) => handleInputChange(e)}
+                                    />
                                 </div>   
                             </>
                         )}
                         { 
-                            step < 2 && <button onClick={handleNext} className="standard-button button-next">
+                            step <= 2 && <button onClick={handleNext} className="standard-button button-next">
                                 <FontAwesomeIcon icon="arrow-right" />
                             </button> 
                         }
                         {
-                            //onclick generateletter
-                            (step === 2 || step === 3) && <GenerateLetter setStep={setStep} step={step}/>
+                            step === 3 && <GenerateLetter letters={letters}/>
                         }
                     </div>
                 </div>
