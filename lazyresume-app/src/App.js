@@ -9,11 +9,12 @@ import PromotionStrip from './PromotionStrip/PromotionStrip';
 import {BrowserRouter,Routes,Route} from "react-router-dom";
 import ReactDOM from 'react-dom'
 import { library } from '@fortawesome/fontawesome-svg-core'
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import { faArrowRight, faLock } from '@fortawesome/free-solid-svg-icons'
 
 function App() {
 
   library.add(faArrowRight)
+  library.add(faLock)
 
   return (
     <div className="app"> 

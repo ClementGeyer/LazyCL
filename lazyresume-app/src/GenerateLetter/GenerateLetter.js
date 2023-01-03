@@ -1,12 +1,14 @@
 import { Configuration, OpenAIApi } from "openai";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Page, Text, View, Document, StyleSheet, PDFViewer, PDFDownloadLink } from '@react-pdf/renderer';
 import './GenerateLetter.css'
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const GenerateLetter = ({setStep, step}) => {
 
     const [letters, setLetters] = useState([]);
     const [hasPayed, setHasPayed] = useState();
+    const [clientSecret, setClientSecret] = useState();
 
     const configuration = new Configuration({
         apiKey: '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',
@@ -52,30 +54,18 @@ const GenerateLetter = ({setStep, step}) => {
         setLetters(res.data.choices);
     };
 
-    // (async () => {
-    //     const response = await fetch('/secret');
-    //     const {client_secret: clientSecret} = await response.json();
-    //     // Call stripe.confirmCardPayment() with the client secret.
-    //   })();
-
-    const payment = async() => {
+    const handleOpenStripeWindow = async() => {
         //window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank');
-        const response = await fetch('http://localhost:3001/secret', { 
-            mode: 'cors',
-            headers: {
-                'Access-Control-Allow-Origin':'*'
-            }
-        });
-        const json = await response.json();
-        // const {client_secret: clientSecret} = response;
-        console.log(json)
+        const response = await fetch('http://localhost:3001/secret');
+        const secret = await response.json();
+        setClientSecret(secret);
     };
 
     return(
         <div className="generateLetter">
 
             { step === 3 && <h2>Your cover letters</h2> }
-            { step === 2 && <button onClick={generateLetter} className="button-generate">Generate letter</button>}     
+            { step === 2 && <button onClick={generateLetter} className="standard-button button-generate">Generate letter</button>}     
             {  
                 letters.length > 0
                 ?   <div className="letters-content">
@@ -106,8 +96,10 @@ const GenerateLetter = ({setStep, step}) => {
                     </div>
                 :   <></>
             }
-            {step === 3 && <button onClick={payment} className="button-pay">
-                $0.99 to download letters
+            {step === 3 && <button className="standard-button pay-button">
+                <FontAwesomeIcon icon="lock" />
+                <div className="separation-bar"></div>
+                0.99$ to unlock
             </button> }
         </div>
     );

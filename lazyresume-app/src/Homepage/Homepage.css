@@ -13,17 +13,17 @@ body {
     font-size: 2rem;
     margin-bottom: 2.5rem;
     text-align: center;
-    color: white;
+    color: var(--main-color);;
   }
 
   .homepage h2{
     font-size: 1.5rem;
     text-align: center;
-    color: white;
+    color: var(--main-color);;
   }
 
   .homepage h3 {
-    color: white;
+    color: var(--main-color);;
   }
   
   .homepage p {
@@ -195,3 +195,5 @@ body {
     font-size: .7rem;
     margin: 0 4rem;
   }
+
+  

@@ -1,6 +1,6 @@
 :root {
-  --main-color: #4c4c4c;
-  --dark-main-color: #3a3a3a;
+  --main-color: #333;
+  --dark-main-color: #444;
   --light-secondary-color: #70b760;
   --secondary-color: #58b443;
   --dark-secondary-color: #20632a;
@@ -9,4 +9,26 @@
 
 body{
   background:var(--light-secondary-color);
+}
+
+.standard-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: var(--main-color);
+  padding: 10px 20px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.standard-button:hover {
+  background-color: var(--dark-main-color);
+}
+
+.standard-button:active {
+  transform: translate(0, 2px);
 }

@@ -14,7 +14,7 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 70%;
+    width: 40%;
     height: 70%;
     background-color: var(--light-secondary-color);
     display: flex;
@@ -24,18 +24,34 @@
     padding: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
     border-radius: 10px;
+    border: 5px solid var(--dark-main-color)
+  }
+
+  .generateLetterModal .generate-modal-titles{
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+  }
+
+  .generateLetterModal .loading-bar-bg{
+    background-color: rgb(182, 181, 181);
+    width: 100%;
+    top: 0;
+    left: 0;
+    position: fixed;
+    height: 10px;
+    border-radius: 5px 5px 0 0;
+    z-index: 9;
   }
   
-  .generateLetterModal .loading-bar {
+  .generateLetterModal .loading-bar-bg .loading-bar {
     width: 50%;
     height: 10px;
     background-color: var(--dark-secondary-color);
-    border-radius: 5px 5px 0 0;
     transition: width 0.5s ease-in-out;
-    position: fixed;
-    top: 0;
-    left: 0;
     z-index: 10;
+    border-radius: 5px 5px 0 0;
   }
 
   .generateLetterModal .generate-modal .button-close {
@@ -49,48 +65,11 @@
     right: 1rem;
   }
   
-  .generateLetterModal .generate-modal .button-next {
-    margin-top: 20px;
-    background-color: var(--secondary-color);
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.2s ease-in-out;
-    width: 5rem;
-    height: 3rem;
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-  }
-
+  .generateLetterModal .generate-modal .button-next,
   .generateLetterModal .generate-modal .button-generate {
-    margin-top: 20px;
-    background-color: var(--secondary-color);
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.2s ease-in-out;
-    width: 8rem;
-    height: 3rem;
     position: fixed;
     bottom: 2rem;
     right: 2rem;
-  }
-  
-  .generateLetterModal .generate-modal .button-next:hover,
-  .generateLetterModal .generate-modal .button-generate:hover  {
-    background-color: var(--dark-secondary-color);
-  }
-  
-  .generateLetterModal .generate-modal .button-next:active,
-  .generateLetterModal .generate-modal .button-generate:active  {
-    transform: translate(0, 2px);
   }
 
   .generateLetterModal .input-container {
@@ -103,7 +82,7 @@
   .generateLetterModal .input-container label {
     font-size: 18px;
     margin-bottom: 8px;
-    color: white;
+    color: var(--main-color);
   }
   
   .generateLetterModal .input-container input {
@@ -152,4 +131,32 @@
 .no-scroll {
     overflow: hidden;
   }
-  
+
+.generateLetterModal .main-button {
+  width: 40%;
+  background-color: var(--secondary-color);
+  color: var(--main-color);;
+  font-size: 28px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.generateLetterModal .main-button:hover {
+  background-color: var(--dark-secondary-color);
+}
+
+.generateLetterModal .main-button:active {
+  transform: translate(0, 2px);
+}
+
+.generateLetterModal .main-button span{
+  margin-left: 1rem;
+}
+
+.generateLetterModal .generateLetterMainButton{
+  display: flex;
+  justify-content: center;
+}

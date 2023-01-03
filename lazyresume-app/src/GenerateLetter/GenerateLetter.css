@@ -16,3 +16,15 @@
     display: flex;
     justify-content: top
 }
+
+.pay-button .fas {
+    margin-right: 10px;
+    color: white;
+}
+
+.pay-button .separation-bar {
+    width: 1px;
+    height: 15px;
+    background-color: white;
+    margin: 0 10px;
+}
