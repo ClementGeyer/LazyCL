@@ -74,7 +74,23 @@ function HomePage() {
 
       <GenerateLetterModal />
 
-      <hr/>
+      <div className="resume-pictures-bg">
+        <h2>Some AI-generated examples</h2>
+        <div className="resume-pictures">
+          <div className="resume-picture">
+            <picture> <img src={coverletter} /> </picture>
+            <button className='button-preview' onClick={showModal}>View</button>   
+          </div>
+          <div className="resume-picture">
+            <picture> <img src={coverletter} /> </picture>
+            <button className='button-preview' onClick={showModal}>View</button>
+          </div>
+          <div className="resume-picture">
+            <picture> <img src={coverletter} /> </picture>
+            <button className='button-preview' onClick={showModal}>View</button>
+          </div>
+        </div>
+      </div>
 
       <div className="card">
         <img src={openai} className="openAIImg"/>
@@ -89,23 +105,6 @@ function HomePage() {
         </p>
       </div>
 
-      <hr/>
-  
-      <div className="resume-pictures">
-        <div className="resume-picture">
-          <picture> <img src={coverletter} /> </picture>
-          <button className='button-preview' onClick={showModal}>View</button>   
-        </div>
-        <div className="resume-picture">
-          <picture> <img src={coverletter} /> </picture>
-          <button className='button-preview' onClick={showModal}>View</button>
-        </div>
-        <div className="resume-picture">
-          <picture> <img src={coverletter} /> </picture>
-          <button className='button-preview' onClick={showModal}>View</button>
-        </div>
-      </div>
-
       {/* Render the modal if it is visible */}
       {modalVisible && (
         <div id="modal" className="modal" ref={modalRef}>
@@ -113,8 +112,7 @@ function HomePage() {
         </div>
       )}
 
-
-      <hr/>
+      </div>
     
         {/* <div class="recommendations">
             <div class="recommendation">
@@ -125,11 +123,8 @@ function HomePage() {
             </div>
         </div> */}
 
-        </div>
-
-        <Footer/>
+      <Footer/> 
     </div>
-  
   );
 }
 

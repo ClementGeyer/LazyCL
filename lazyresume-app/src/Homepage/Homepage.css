@@ -5,7 +5,6 @@ body {
   }
   
   .homepage {
-    padding: 2rem;
     color: var(--main-color);
   }
   
@@ -23,7 +22,7 @@ body {
   }
 
   .homepage h3 {
-    color: var(--main-color);;
+    color: var(--main-color);
   }
   
   .homepage p {
@@ -42,10 +41,20 @@ body {
     color: var(--secondary-color);
   }
 
+  .homepage .resume-pictures-bg{
+    padding: 6rem 2rem;
+    background-color: var(--main-color);
+    margin: 10rem 0;
+  }
+
+  .homepage .resume-pictures-bg h2{
+    color: white;
+    margin-bottom: 4rem;
+  }
+
   .homepage .resume-pictures {
     display: flex;
     flex-wrap: wrap;
-    margin-bottom: 2rem;
     justify-content: space-around;
   }
   
@@ -150,7 +159,7 @@ body {
   }
 
   .homepage .card {
-    background-color: var(--main-color);
+    background-color: var(--secondary-color);
     padding: 1rem;
     text-align: center;
     border-radius: 2rem;
@@ -158,6 +167,7 @@ body {
     color: white;
     width: 85%;
     margin: auto;
+    margin-bottom: 6rem;
   }
   
   .homepage .card p {
@@ -169,17 +179,17 @@ body {
   .homepage .card .openAIImg {
     width: 20rem;
     margin-top: 3rem;
-    fill: blue
-  }
-
-  .homepage hr {
-    margin: 10rem;
   }
 
   .homepage .icon-div {
     display: flex;
     justify-content: space-around;
-    margin: 7rem 0;
+    margin: 5rem 3rem;
+    padding: 3rem ;
+    background-color: var(--secondary-color);
+    border: 2px solid var(--main-color);
+    border-radius: 15px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.7);
   }
   
   .homepage .icon-div .icon-container {
