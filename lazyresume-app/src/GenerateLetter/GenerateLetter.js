@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Page, Text, View, Document, StyleSheet, PDFViewer, PDFDownloadLink } from '@react-pdf/renderer';
 import './GenerateLetter.css'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -33,7 +33,7 @@ const GenerateLetter = ({letters}) => {
     );
 
     const handleOpenStripeWindow = async() => {
-        //window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank');
+        // window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank');
         const response = await fetch('http://localhost:3001/secret');
         const secret = await response.json();
         setClientSecret(secret);

@@ -1,5 +1,3 @@
-const express = require('express');
-
 const app = require('express')();
 
 const cors = require('cors');
@@ -14,7 +12,7 @@ var corsOptions = {
 
 app.use(cors(corsOptions));
 
-const processPayment = async (user, card) => {
+const processPayment = async () => {
     try {
       const paymentIntent = await stripe.paymentIntents.create({
         amount: 1250,
@@ -26,10 +24,10 @@ const processPayment = async (user, card) => {
     }
 };
 
-app.get('/secret', async (req, res) => {
+app.get('/secret', async (res) => {
     const intent = await processPayment()
     res.json({client_secret: intent.client_secret});
   });
 
 // launch server
-const server = app.listen(3001);
+app.listen(3001);
