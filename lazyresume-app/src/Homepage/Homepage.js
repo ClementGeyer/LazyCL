@@ -9,7 +9,6 @@ import { Link } from 'react-router-dom';
 import Footer from '../Footer/Footer';
 import lettervisual from '../images/letter-visual.png'
 import GenerateLetterModal from '../GenerateLetterModal/GenerateLetterModal';
-import homepageBg from '../images/homepage-bg.png';
 
 function HomePage() {
 
@@ -48,7 +47,6 @@ function HomePage() {
 
   return (  
     <div>
-      <img className="homepage-bg" src={homepageBg}/>
       <div className="homepage">
 
         <h1>LazyCL</h1>

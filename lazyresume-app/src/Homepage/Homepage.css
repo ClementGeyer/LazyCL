@@ -6,11 +6,19 @@ body {
   
   .homepage {
     color: var(--main-color);
+    background: url('../images/homepage-bg.png') no-repeat;
+    background-size: contain;
+  }
+
+  @media (max-width: 1250px) {
+    .homepage{
+      background-size: auto;
+    }
   }
   
   .homepage h1 {
     font-size: 2rem;
-    padding: 2.5rem 0;
+    padding: 1.5rem 0;
     text-align: center;
     color: var(--main-color);
     margin: 0;
@@ -46,6 +54,12 @@ body {
     padding: 6rem 2rem;
     background-color: var(--main-color);
     margin: 10rem 0;
+  }
+
+  @media (max-width: 1250px) {
+    .homepage .resume-pictures-bg{
+      margin: 3rem 0;
+    }
   }
 
   .homepage .resume-pictures-bg h2{
