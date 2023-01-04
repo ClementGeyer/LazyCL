@@ -12,6 +12,17 @@
     height: 20rem;
 }
 
+.generateLetter .letter-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.generateLetter .letter-content .dl-link{
+    text-decoration: none;
+    margin-top: 1rem;
+}
+
 .generateLetter h2 {
     margin-bottom: 3rem;
     display: flex;

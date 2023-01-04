@@ -32,6 +32,11 @@
     display: flex;
     flex-direction: column;
     align-items: baseline;
+    margin-bottom: 1.5rem;
+  }
+
+  .generateLetterModal .generate-modal-titles h2{
+    margin: .5rem 0;
   }
 
   .generateLetterModal .loading-bar-bg{

@@ -13,7 +13,6 @@ const GenerateLetterModal = () => {
         companyAddress: '',
         companyName: '',
         employerName: '',
-        employerFirstName: '',
         jobTitle: '',
         jobDescription: '',
         userName: '',
@@ -92,10 +91,11 @@ const GenerateLetterModal = () => {
     };
 
     const generateLetter = async () => {
+        let prompt = "Create a cover letter for a " + formData.jobTitle + " , the company is " + formData.companyName + " and the address is " + formData.companyAddress + ", my employer name is " + formData.employerName + ", my name is " + formData.userFirstName + " " + formData.userName + ", the description for the job is : " + formData.jobDescription;
         const res = await openai.createCompletion(
             {
                 model: "text-davinci-003",
-                prompt: "Create a cover letter for a web developper",
+                prompt: prompt,
                 n: 3,
                 max_tokens: 2000,
             },
@@ -118,7 +118,7 @@ const GenerateLetterModal = () => {
                         </div>
                         <button onClick={closeModal} className="button-close">&times;</button>
                         { errorMessageVisible && <p className='errorMessage'>Please make sure you have filled in all the information requested !</p> }
-                        {step === 0 && (
+                        { step === 0 && (
                             <>
                                 <div className='generate-modal-titles'>
                                     <h2>Step 1/3</h2>
@@ -199,7 +199,7 @@ const GenerateLetterModal = () => {
                         { 
                             step <= 2 && <button onClick={handleNext} className="standard-button button-next">
                                 <FontAwesomeIcon icon="arrow-right" />
-                            </button> 
+                            </button>
                         }
                         {
                             step === 3 && <GenerateLetter letters={letters}/>

@@ -47,13 +47,13 @@ const GenerateLetter = ({letters}) => {
             {  
                 letters.length > 0
                 ?   <div className="letters-content">
-                        <div>
+                        <div className="letter-content">
                             <PDFViewer showToolbar={false} >
                                 <CreatePDF letter={letters[0]} />
                             </PDFViewer>
-                            {/* <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
-                                {({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
-                            </PDFDownloadLink> */}
+                            <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf" className="dl-link">
+                                Download
+                            </PDFDownloadLink>
                         </div>
                         <div>
                             { hasPayed && <><PDFViewer>
