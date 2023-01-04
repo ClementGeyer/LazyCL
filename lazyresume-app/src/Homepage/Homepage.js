@@ -96,7 +96,7 @@ function HomePage() {
       <div className="card">
         <img src={openai} className="openAIImg"/>
         <p>
-          Are you tired of spending hours writing and editing your cover letter, only to end up with something that's mediocre at best? We've got the solution for you!
+          Aren't you tired of spending hours writing and editing your cover letters, only to end up with something that's mediocre at best? We've got the solution for you!
         </p>
         <p>
           Our state-of-the-art AI technology allows you to generate a completely unique and professional cover letter in just minutes. That's right - no more tedious writing and editing, no more settling for something that's just "okay". With Resume AI, you'll get a cover letter that will truly make you stand out from the competition and increase your chances of getting hired. Plus, our AI is fast and efficient, so you can focus on other important aspects of your job search.
