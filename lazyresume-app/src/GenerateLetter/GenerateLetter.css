@@ -9,7 +9,7 @@
 .generateLetter .letters-content{
     display: flex;
     flex-direction: row;
-    height: 10rem;
+    height: 20rem;
 }
 
 .generateLetter h2 {
@@ -28,4 +28,8 @@
     height: 15px;
     background-color: white;
     margin: 0 10px;
+}
+
+.generateLetter iframe{
+    height: 18rem;
 }

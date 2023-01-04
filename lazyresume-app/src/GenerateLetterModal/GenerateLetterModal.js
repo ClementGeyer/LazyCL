@@ -97,7 +97,7 @@ const GenerateLetterModal = () => {
                 model: "text-davinci-003",
                 prompt: "Create a cover letter for a web developper",
                 n: 3,
-                //max_tokens: 200,
+                max_tokens: 2000,
             },
         );
         setLetters(res.data.choices);

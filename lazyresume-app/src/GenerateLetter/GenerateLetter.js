@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Page, Text, View, Document, StyleSheet, PDFViewer, PDFDownloadLink } from '@react-pdf/renderer';
 import './GenerateLetter.css'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import loading from '../images/loading.gif'
 
 const GenerateLetter = ({letters}) => {
     
@@ -42,6 +43,7 @@ const GenerateLetter = ({letters}) => {
     return(
         <div className="generateLetter">
             <h2>Your cover letter</h2>
+            { letters.length === 0 && <img src={loading} /> }
             {  
                 letters.length > 0
                 ?   <div className="letters-content">
