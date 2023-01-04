@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom';
 import Footer from '../Footer/Footer';
 import lettervisual from '../images/letter-visual.png'
 import GenerateLetterModal from '../GenerateLetterModal/GenerateLetterModal';
+import homepageBg from '../images/homepage-bg.png';
 
 function HomePage() {
 
@@ -47,10 +48,12 @@ function HomePage() {
 
   return (  
     <div>
-    <div className="homepage">
-        <h1>Resume AI</h1>
+      <img className="homepage-bg" src={homepageBg}/>
+      <div className="homepage">
 
-        <h2>Get a professional cover letter in minutes with our AI-powered tool.</h2>
+        <h1>LazyCL</h1>
+
+        <h2>Get a professional cover letter in minutes with our AI-powered tool.</h2> 
 
         <div className="icon-div">
             <div className="icon-container">

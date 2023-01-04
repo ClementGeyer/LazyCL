@@ -10,9 +10,10 @@ body {
   
   .homepage h1 {
     font-size: 2rem;
-    margin-bottom: 2.5rem;
+    padding: 2.5rem 0;
     text-align: center;
-    color: var(--main-color);;
+    color: var(--main-color);
+    margin: 0;
   }
 
   .homepage h2{
@@ -204,6 +205,11 @@ body {
   .homepage .icon-div .icon-text {
     font-size: .7rem;
     margin: 0 4rem;
+  }
+
+  .homepage-bg{
+    position: absolute;
+    z-index: -1;
   }
 
   
