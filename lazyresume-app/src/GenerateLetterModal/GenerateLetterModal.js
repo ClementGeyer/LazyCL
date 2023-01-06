@@ -1,6 +1,5 @@
 import React, {useState} from 'react';
 import './GenerateLetterModal.css';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import GenerateLetter from '../GenerateLetter/GenerateLetter'
 import { Configuration, OpenAIApi } from "openai";
 
@@ -234,7 +233,7 @@ const GenerateLetterModal = () => {
                         )}
                         { 
                             step <= 3 && <button onClick={handleNext} className="standard-button button-next">
-                                <FontAwesomeIcon icon="arrow-right" />
+                                <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         }
                         {

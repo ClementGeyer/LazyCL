@@ -4,7 +4,7 @@ import './Footer.css';
 function Footer() {
   return (
     <div className="footer">
-      <a href="/contact">Contact</a>
+      <i class="fa-brands fa-square-twitter"></i>
       <img src="/logo.png" alt="Logo" />
     </div>
   );

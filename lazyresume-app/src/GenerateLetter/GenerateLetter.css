@@ -44,3 +44,7 @@
 .generateLetter iframe{
     height: 18rem;
 }
+
+.generateLetter h3{
+    color: var(--main-color)
+}
