@@ -28,3 +28,8 @@
 .standard-button:active {
   transform: translate(0, 2px);
 }
+
+  /* Add this class to the body element when the modal is visible */
+  .no-scroll {
+    overflow: hidden;
+  }

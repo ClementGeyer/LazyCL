@@ -23,12 +23,14 @@ function HomePage() {
 
   // Define a function to show the modal
   const showModal = (num) => {
+    document.body.classList.add('no-scroll');
     setClDisplay(num);
     setModalVisible(true);
   };
 
   // Define a function to hide the modal
   const hideModal = () => {
+    document.body.classList.remove('no-scroll');
     setModalVisible(false);
   };
 

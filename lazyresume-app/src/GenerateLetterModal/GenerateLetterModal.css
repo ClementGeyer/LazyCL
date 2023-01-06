@@ -69,6 +69,12 @@
     top: 1rem;
     right: 1rem;
   }
+
+  .generateLetterModal .generate-modal .button-previous {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+  }
   
   .generateLetterModal .generate-modal .button-next,
   .generateLetterModal .generate-modal .button-generate {
@@ -130,12 +136,6 @@
     outline: none;
     border-color: var(--secondary-color);
   }
-  
-  
-  /* Add this class to the body element when the modal is visible */
-.no-scroll {
-    overflow: hidden;
-  }
 
 .generateLetterModal .main-button {
   width: 40%;
@@ -167,6 +167,8 @@
 }
 
 .generateLetterModal .errorMessage {
+  position: fixed;
+  top: 1rem;
   color: red;
   font-size: 12px;
   align-self: baseline;

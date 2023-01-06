@@ -78,12 +78,17 @@ body {
   .homepage .resume-picture {
     position: relative;
     transition: transform 0.25s ease;
-    border: 2px solid var(--secondary-color);
+  }
+
+  .homepage .resume-picture img{
+    border: 3px solid var(--secondary-color);
+    border-radius: .5rem;
   }
 
   .homepage .resume-picture p{
     font-size: 12px;
     text-align: center;
+    color: var(--light-secondary-color)
   }
 
   .homepage .resume-picture:hover {

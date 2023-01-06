@@ -94,12 +94,12 @@ const GenerateLetter = ({letters, formData}) => {
                         </div>
                     </div>
             }
-            { !hasPayed && <h3>Pay $0.99 to unlock 3 variants of your cover letter</h3> }
             { letters.length > 0 && <button className="standard-button pay-button" onClick={handleOpenStripeWindow}>
                 <i class="fa-solid fa-lock"></i>
                 <div className="separation-bar"></div>
                 $0.99
             </button>}
+            { !hasPayed && <h3>Pay $0.99 to unlock 3 variants of your cover letter</h3> }
         </div>
     );
 }

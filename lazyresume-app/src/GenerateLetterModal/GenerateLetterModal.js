@@ -61,6 +61,13 @@ const GenerateLetterModal = () => {
         }));
     };
 
+    const handlePrevious = () => {
+        if(step >= 1 && step <= 4){
+            setStep(step - 1);
+            setErrorMessageVisible(false);
+        }
+    }
+
     const handleNext = () => {
         switch (step) {
             case 0:
@@ -234,6 +241,11 @@ const GenerateLetterModal = () => {
                         { 
                             step <= 3 && <button onClick={handleNext} className="standard-button button-next">
                                 <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        }
+                        { 
+                            step >= 1 && step <= 3 && <button onClick={handlePrevious} className="standard-button button-previous">
+                                <i class="fa-solid fa-arrow-left"></i>
                             </button>
                         }
                         {
