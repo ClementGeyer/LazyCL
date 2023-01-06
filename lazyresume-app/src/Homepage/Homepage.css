@@ -78,6 +78,7 @@ body {
   .homepage .resume-picture {
     position: relative;
     transition: transform 0.25s ease;
+    border: 2px solid var(--secondary-color);
   }
 
   .homepage .resume-picture p{
