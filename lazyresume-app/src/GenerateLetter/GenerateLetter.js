@@ -56,52 +56,51 @@ const GenerateLetter = ({letters, formData}) => {
     );
 
     const handleOpenStripeWindow = async() => {
-        // window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank');
+        window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank');
         const response = await fetch('http://localhost:3001/secret');
         const secret = await response.json();
         setClientSecret(secret);
     };
 
     return(
-        <div className="generateLetter">
-            <h2>Your cover letter a</h2>
-            {console.log(formData)}
+        <div className="generateLetter" style={{ height: hasPayed ? '70%' : '30%' }}>
+            { hasPayed && <h2>Your cover letter</h2>}
             { letters.length === 0 && <img src={loading} /> }
             {  
-                letters.length > 0
-                ?   <div className="letters-content">
+                letters.length > 0 && hasPayed
+                &&  <div className="letters-content">
                         <div className="letter-content">
-                            <PDFViewer showToolbar={false} >
+                            { hasPayed && <><PDFViewer showToolbar={false} >
                                 <CreatePDF letter={letters[0]} />
-                            </PDFViewer>
-                            <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf" className="dl-link">
-                                Download
-                            </PDFDownloadLink>
-                        </div>
-                        <div>
-                            { hasPayed && <><PDFViewer>
-                                    <CreatePDF letter={letters[1]}/>
                                 </PDFViewer>
-                                <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
-                                    {({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
-                                </PDFDownloadLink> </>}
+                                <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletterV1.pdf" className="dl-link">
+                                    Download
+                                </PDFDownloadLink></>}
                         </div>
                         <div>
-                        { hasPayed && <><PDFViewer>
+                            { hasPayed && <><PDFViewer showToolbar={false} >
+                                <CreatePDF letter={letters[1]} />
+                                </PDFViewer>
+                                <PDFDownloadLink document={<CreatePDF letter={letters[1]} />} fileName="coverletterV2.pdf" className="dl-link">
+                                    Download
+                                </PDFDownloadLink></>}
+                        </div>
+                        <div>
+                            { hasPayed && <><PDFViewer showToolbar={false} >
                                 <CreatePDF letter={letters[2]} />
-                            </PDFViewer>
-                            <PDFDownloadLink document={<CreatePDF letter={letters[0]} />} fileName="coverletter1.pdf">
-                                {({ loading }) => (loading ? 'Loading document...' : 'Download now!')}
-                            </PDFDownloadLink> </>}
+                                </PDFViewer>
+                                <PDFDownloadLink document={<CreatePDF letter={letters[2]} />} fileName="coverletterV3.pdf" className="dl-link">
+                                    Download
+                                </PDFDownloadLink></>}
                         </div>
                     </div>
-                :   <></>
             }
-            <button className="standard-button pay-button" onClick={handleOpenStripeWindow}>
+            { !hasPayed && <h3>Pay $0.99 to unlock 3 variants of your cover letter</h3> }
+            { letters.length > 0 && <button className="standard-button pay-button" onClick={handleOpenStripeWindow}>
                 <FontAwesomeIcon icon="lock" />
                 <div className="separation-bar"></div>
-                0.99$ to unlock
-            </button>
+                $0.99
+            </button>}
         </div>
     );
 }
