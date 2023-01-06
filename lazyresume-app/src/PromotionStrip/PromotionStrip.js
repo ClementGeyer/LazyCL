@@ -15,7 +15,7 @@ const PromotionStrip = () => {
   return (
     <div className="promotion-strip">
       <p>
-        Launch promotion: $0.99 per cover letter.
+        Launch promotion: <span>$0.99</span> per cover letter.
       </p>
       <button onClick={handleDismiss} className="dismiss-button">&times;</button>
     </div>

@@ -21,4 +21,8 @@
     cursor: pointer;
     color: var(--main-color);
   }
+
+  .promotion-strip span{
+    color: var(--secondary-color)
+  }
   
