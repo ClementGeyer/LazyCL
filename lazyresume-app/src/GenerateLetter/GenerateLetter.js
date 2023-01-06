@@ -4,7 +4,7 @@ import './GenerateLetter.css'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import loading from '../images/loading.gif'
 
-const GenerateLetter = ({letters}) => {
+const GenerateLetter = ({letters, formData}) => {
     
     const [hasPayed, setHasPayed] = useState(false);
     const [clientSecret, setClientSecret] = useState();
@@ -19,14 +19,36 @@ const GenerateLetter = ({letters}) => {
             margin: 10,
             padding: 10,
             flexGrow: 1
+        },
+        title: {
+            fontWeight: 'bold',
+            fontSize: 35,
+        },
+        address: {
+            fontSize: 20,
+            marginBottom: 20,
+        },
+        companyTitle: {
+            fontWeight: 'bold',
+            fontSize: 35,
+            textAlign: 'right',
+        },
+        companyAddress: {
+            fontSize: 20,
+            textAlign: 'right',
+            marginBottom: 20,
         }
     });
 
     // Create Document Component
     const CreatePDF = (letter) => (
         <Document>
-            <Page size="A4" style={styles.page}>
+            <Page size="A4" style={styles.page}>   
                 <View style={styles.section} wrap="false">
+                    <Text style={styles.title}>{formData.userName}</Text>
+                    <Text style={styles.address}>{formData.userAddress}</Text>  
+                    <Text style={styles.companyTitle}>{formData.companyName}</Text>
+                    <Text style={styles.companyAddress}>{formData.companyAddress}</Text>  
                     <Text>{letter.letter.text}</Text>
                 </View>
             </Page>
@@ -42,7 +64,8 @@ const GenerateLetter = ({letters}) => {
 
     return(
         <div className="generateLetter">
-            <h2>Your cover letter</h2>
+            <h2>Your cover letter a</h2>
+            {console.log(formData)}
             { letters.length === 0 && <img src={loading} /> }
             {  
                 letters.length > 0

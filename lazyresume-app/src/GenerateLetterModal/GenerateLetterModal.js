@@ -15,8 +15,10 @@ const GenerateLetterModal = () => {
         employerName: '',
         jobTitle: '',
         jobDescription: '',
+        jobExperience: '',
+        jobQualities: '',
         userName: '',
-        userFirstName: '',
+        userAddress: '',
     });
 
     const configuration = new Configuration({
@@ -43,8 +45,10 @@ const GenerateLetterModal = () => {
             employerName: '',
             jobTitle: '',
             jobDescription: '',
+            jobExperience: '',
+            jobQualities: '',
             userName: '',
-            userFirstName: '',
+            userAddress: '',
         })
         setStep(0);
         setErrorMessageVisible(false);
@@ -69,7 +73,7 @@ const GenerateLetterModal = () => {
                     setErrorMessageVisible(true);
                 break;
             case 1:
-                if(formData.companyAddress && formData.companyName && formData.employerName && formData.jobTitle && formData.jobDescription){
+                if(formData.companyAddress && formData.companyName && formData.employerName && formData.userName && formData.userAddress){
                     setStep(step + 1);
                     setErrorMessageVisible(false);
                 }
@@ -77,7 +81,15 @@ const GenerateLetterModal = () => {
                     setErrorMessageVisible(true);
                 break;
             case 2:
-                if(formData.companyAddress && formData.companyName && formData.employerName && formData.jobTitle && formData.jobDescription && formData.userName && formData.userFirstName){
+                if(formData.companyAddress && formData.companyName && formData.employerName && formData.userName && formData.userAddress && formData.jobTitle && formData.jobDescription){
+                    setStep(step + 1);
+                    setErrorMessageVisible(false);
+                }
+                else
+                    setErrorMessageVisible(true);
+                break;
+            case 3:
+                if(formData.companyAddress && formData.companyName && formData.employerName && formData.userName && formData.userAddress && formData.jobTitle && formData.jobDescription && formData.jobExperience && formData.jobQualities){
                     setStep(step + 1);
                     generateLetter();
                     setErrorMessageVisible(false);
@@ -91,7 +103,8 @@ const GenerateLetterModal = () => {
     };
 
     const generateLetter = async () => {
-        let prompt = "Create a cover letter for a " + formData.jobTitle + " , the company is " + formData.companyName + " and the address is " + formData.companyAddress + ", my employer name is " + formData.employerName + ", my name is " + formData.userFirstName + " " + formData.userName + ", the description for the job is : " + formData.jobDescription;
+        console.log(formData.employerName)
+        let prompt = "Create a cover letter for a " + formData.jobTitle + " , the company is " + formData.companyName + " and the address is " + formData.companyAddress + ", my employer name is " + formData.employerName + ", my name is " + formData.userName + " and I have " + formData.jobExperience + " years of experience " + " , one of my biggest quality at this job is " + formData.jobQualities + ", the description for the job is : " + formData.jobDescription;
         const res = await openai.createCompletion(
             {
                 model: "text-davinci-003",
@@ -100,6 +113,7 @@ const GenerateLetterModal = () => {
                 max_tokens: 2000,
             },
         );
+        console.log(res.data.choices);
         setLetters(res.data.choices);
     };
 
@@ -114,14 +128,14 @@ const GenerateLetterModal = () => {
                 <div className="generate-modal">
                     <div className="generate-modal-content">
                         <div className="loading-bar-bg">
-                            <div className="loading-bar" style={{ width: `${(step / 3) * 100}%` }} />
+                            <div className="loading-bar" style={{ width: `${(step / 4) * 100}%` }} />
                         </div>
                         <button onClick={closeModal} className="button-close">&times;</button>
                         { errorMessageVisible && <p className='errorMessage'>Please make sure you have filled in all the information requested !</p> }
                         { step === 0 && (
                             <>
                                 <div className='generate-modal-titles'>
-                                    <h2>Step 1/3</h2>
+                                    <h2>Step 1/4</h2>
                                     <h2>Company informations</h2>
                                 </div>
                                 <div className="form-fields">
@@ -152,7 +166,31 @@ const GenerateLetterModal = () => {
                         {step === 1 && (
                             <>
                                 <div className='generate-modal-titles'>
-                                    <h2>Step 2/3</h2>
+                                    <h2>Step 2/4</h2>
+                                    <h2>Your informations</h2>
+                                </div>
+                                <div className="form-fields">
+                                    <label htmlFor="userName">Your name</label>
+                                    <input
+                                        type="text"
+                                        id="userName"
+                                        value={formData.userName}
+                                        onChange={(e) => handleInputChange(e)}
+                                    />
+                                    <label htmlFor="userAddress">Your address</label>
+                                    <input
+                                        type="text"
+                                        id="userAddress"
+                                        value={formData.userAddress}
+                                        onChange={(e) => handleInputChange(e)}
+                                    />
+                                </div>   
+                            </>
+                        )}
+                        {step === 2 && (
+                            <>
+                                <div className='generate-modal-titles'>
+                                    <h2>Step 3/4</h2>
                                     <h2>Job informations</h2>
                                 </div>
                                 <div className="form-fields">
@@ -172,37 +210,37 @@ const GenerateLetterModal = () => {
                                 </div>        
                             </>              
                         )}
-                        {step === 2 && (
+                        {step === 3 && (
                             <>
                                 <div className='generate-modal-titles'>
-                                    <h2>Step 3/3</h2>
-                                    <h2>Your informations</h2>
+                                    <h2>Step 4/4</h2>
+                                    <h2>Job experiences</h2>
                                 </div>
                                 <div className="form-fields">
-                                    <label htmlFor="userName">Your name</label>
+                                    <label htmlFor="jobExperience">Years of experience</label>
                                     <input
                                         type="text"
-                                        id="userName"
-                                        value={formData.userName}
+                                        id="jobExperience"
+                                        value={formData.jobExperience}
                                         onChange={(e) => handleInputChange(e)}
                                     />
-                                    <label htmlFor="userFirstName">Your first name</label>
+                                    <label htmlFor="jobDescription">A quality you have at this job</label>
                                     <input
                                         type="text"
-                                        id="userFirstName"
-                                        value={formData.userFirstName}
+                                        id="jobQualities"
+                                        value={formData.jobQualities}
                                         onChange={(e) => handleInputChange(e)}
                                     />
-                                </div>   
-                            </>
+                                </div>        
+                            </>              
                         )}
                         { 
-                            step <= 2 && <button onClick={handleNext} className="standard-button button-next">
+                            step <= 3 && <button onClick={handleNext} className="standard-button button-next">
                                 <FontAwesomeIcon icon="arrow-right" />
                             </button>
                         }
                         {
-                            step === 3 && <GenerateLetter letters={letters}/>
+                            step === 4 && <GenerateLetter letters={letters} formData={formData}/>
                         }
                     </div>
                 </div>

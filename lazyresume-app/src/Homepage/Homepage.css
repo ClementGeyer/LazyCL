@@ -78,6 +78,11 @@ body {
     transition: transform 0.25s ease;
   }
 
+  .homepage .resume-picture p{
+    font-size: 12px;
+    text-align: center;
+  }
+
   .homepage .resume-picture:hover {
     transform: translateY(-10px);
   }

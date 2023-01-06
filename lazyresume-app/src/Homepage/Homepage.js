@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './HomePage.css'
-import coverletter from '../images/coverlettertest.jpg'
+import coverletterdisplay1 from '../images/coverletterdisplay1.jpg'
+import coverletterdisplay2 from '../images/coverletterdisplay2.jpg'
+import coverletterdisplay3 from '../images/coverletterdisplay3.jpg'
 import easytouse from '../images/easy-to-use.png'
 import inequality from '../images/inequality.png'
 import technology from '../images/technology.png'
@@ -14,12 +16,14 @@ function HomePage() {
 
   // Declare a state variable to store the modal visibility
   const [modalVisible, setModalVisible] = useState(false);
+  const [clDisplay, setClDisplay] = useState(0)
 
   // Declare a ref for the modal element
   const modalRef = useRef(null);
 
   // Define a function to show the modal
-  const showModal = () => {
+  const showModal = (num) => {
+    setClDisplay(num);
     setModalVisible(true);
   };
 
@@ -79,16 +83,19 @@ function HomePage() {
         <h2>Some AI-generated examples</h2>
         <div className="resume-pictures">
           <div className="resume-picture">
-            <picture> <img src={coverletter} /> </picture>
-            <button className='button-preview' onClick={showModal}>View</button>   
+            <picture> <img src={coverletterdisplay1} /> </picture>
+            <button className='button-preview' onClick={() => showModal(1)}>View</button>   
+            <p>Manager at Apple Inc.</p>
           </div>
           <div className="resume-picture">
-            <picture> <img src={coverletter} /> </picture>
-            <button className='button-preview' onClick={showModal}>View</button>
+            <picture> <img src={coverletterdisplay2} /> </picture>
+            <button className='button-preview' onClick={() => showModal(2)}>View</button>
+            <p>Online Orderfilling and Delivery at Walmart</p>
           </div>
           <div className="resume-picture">
-            <picture> <img src={coverletter} /> </picture>
-            <button className='button-preview' onClick={showModal}>View</button>
+            <picture> <img src={coverletterdisplay3} /> </picture>
+            <button className='button-preview' onClick={() => showModal(3)}>View</button>
+            <p>Duties Coordinator at FedEx Express</p>
           </div>
         </div>
       </div>
@@ -109,7 +116,15 @@ function HomePage() {
       {/* Render the modal if it is visible */}
       {modalVisible && (
         <div id="modal" className="modal" ref={modalRef}>
-          <img src={coverletter} alt="Resume written by AI" />
+          {
+            clDisplay === 1 && <img src={coverletterdisplay1} alt="Resume written by AI" />
+          }
+          {
+            clDisplay === 2 && <img src={coverletterdisplay2} alt="Resume written by AI" />
+          }
+          {
+            clDisplay === 3 && <img src={coverletterdisplay3} alt="Resume written by AI" />
+          }
         </div>
       )}
 
