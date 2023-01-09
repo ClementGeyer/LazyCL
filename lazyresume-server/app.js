@@ -1,33 +1,88 @@
-const app = require('express')();
-
+const express = require('express');
+const app = express();
 const cors = require('cors');
 
 const stripe = require('stripe')('sk_test_51MJMyZEod1kaz3ppO5jS4meDB2oAw0SCYDSVNbRUWkWUF3ceyLa5iJBM1JKoI60uBN617EwWprInH7T5Sv80g1Nt00Kxn4qMT4');
 
+const secretwebhook = 'whsec_76623d8a14285a94f594450e9f131d6273710a89c22f69a7b4562464d16fe262'
+
 var corsOptions = {
     origin: 'http://localhost:3000',
     optionsSuccessStatus: 200, // For legacy browser support
-    methods: "GET, PUT"
+    methods: "GET, POST"
 }
 
 app.use(cors(corsOptions));
 
-const processPayment = async () => {
-    try {
-      const paymentIntent = await stripe.paymentIntents.create({
-        amount: 1250,
-        currency: 'usd',
-      });
-      return paymentIntent;
-    } catch (error) {
-      console.error(error);
-    }
-};
+app.use(
+  express.json({
+    // We need the raw body to verify webhook signatures.
+    // Let's compute it only when hitting the Stripe webhook endpoint.
+    verify: function (req, res, buf) {
+      if (req.originalUrl.startsWith('/webhook')) {
+        req.rawBody = buf.toString();
+      }
+    },
+  })
+);
 
-app.get('/secret', async (res) => {
-    const intent = await processPayment()
-    res.json({client_secret: intent.client_secret});
+app.get('/config', (req, res) => {
+  res.send({
+    publishableKey: process.env.STRIPE_PUBLISHABLE_KEY,
   });
+});
+
+
+app.get('/create-payment-intent', async (req, res) => {
+  try{
+    const paymentIntent = await stripe.paymentIntents.create({
+      amount: 1999,
+      currency: 'usd',
+    });
+    res.send({
+      clientSecret: paymentIntent.client_secret,
+      paymentStatus: paymentIntent.status,
+    });
+  } catch(err) {
+    return res.status(400).send({
+      error: {
+        message: err.message,
+      },
+    });
+  }
+});
+
+app.post('/webhook', async (req, res) => {
+  const signature = req.headers['stripe-signature'];
+
+  let event;
+
+  try{
+    event = stripe.webhooks.constructEvent(
+      req.rawBody,
+      signature,
+      secretwebhook
+    );
+  } catch (err) {
+    console.log(`⚠️  Webhook signature verification failed.`);
+    return res.sendStatus(400);
+  }
+
+  let eventType = event.data.object.status;
+
+  if (eventType === 'succeeded') {
+    // Funds have been captured
+    // Fulfill any orders, e-mail receipts, etc
+    // To cancel the payment after capture you will need to issue a Refund (https://stripe.com/docs/api/refunds)
+    console.log('💰 Payment captured!');
+    res.status(200);
+  } else {
+    console.log('❌ Payment failed.');
+    res.status(400);
+  }
+})
 
 // launch server
-app.listen(3001);
+app.listen(3001, () => {
+  console.log(`Node server listening at http://localhost:3001`);
+});
