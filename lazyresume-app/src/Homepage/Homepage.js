@@ -7,16 +7,16 @@ import easytouse from '../images/easy-to-use.png'
 import inequality from '../images/inequality.png'
 import technology from '../images/technology.png'
 import openai from '../images/OpenAI_Logo.svg'
-import { Link } from 'react-router-dom';
 import Footer from '../Footer/Footer';
-import lettervisual from '../images/letter-visual.png'
 import GenerateLetterModal from '../GenerateLetterModal/GenerateLetterModal';
+import AfterPaymentModal from '../AfterPaymentModal/AfterPaymentModal';
 
 function HomePage() {
 
   // Declare a state variable to store the modal visibility
   const [modalVisible, setModalVisible] = useState(false);
   const [clDisplay, setClDisplay] = useState(0)
+  const [afterPaymentStatus, setAfterPaymentStatus] = useState();
 
   // Declare a ref for the modal element
   const modalRef = useRef(null);
@@ -51,6 +51,13 @@ function HomePage() {
     };
   }, []);
 
+  useEffect(() => {
+    const lastSegment = window.location.href.split("/").pop();
+    if(lastSegment === "success" || lastSegment === "cancel"){
+      setAfterPaymentStatus(lastSegment);
+    }
+  }, [window.location.href])
+
   return (  
     <div>
       <div className="homepage">
@@ -77,72 +84,62 @@ function HomePage() {
             </div>
         </div>
 
-      {/* <img src="/lazyresume-app/src/HomePage/basicExample.gif"/> */}
+        <GenerateLetterModal />
 
-      <GenerateLetterModal />
+        { (afterPaymentStatus === "success" || afterPaymentStatus === "cancel" ) && <AfterPaymentModal status={afterPaymentStatus}/> }
 
-      <div className="resume-pictures-bg">
-        <h2>Some AI-generated examples</h2>
-        <div className="resume-pictures">
-          <div className="resume-picture">
-            <picture> <img src={coverletterdisplay1} /> </picture>
-            <button className='button-preview' onClick={() => showModal(1)}>View</button>   
-            <p>Manager at Apple Inc.</p>
-          </div>
-          <div className="resume-picture">
-            <picture> <img src={coverletterdisplay2} /> </picture>
-            <button className='button-preview' onClick={() => showModal(2)}>View</button>
-            <p>Online Orderfilling and Delivery at Walmart</p>
-          </div>
-          <div className="resume-picture">
-            <picture> <img src={coverletterdisplay3} /> </picture>
-            <button className='button-preview' onClick={() => showModal(3)}>View</button>
-            <p>Duties Coordinator at FedEx Express</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="card-container">
-        <div className='card'>
-          <img src={openai} className="openAIImg"/>
-          <p>
-            Aren't you tired of spending hours writing and editing your cover letters, only to end up with something that's mediocre at best? We've got the solution for you!
-          </p>
-          <p>
-            Our state-of-the-art AI technology allows you to generate a completely unique and professional cover letter in just minutes. That's right - no more tedious writing and editing, no more settling for something that's just "okay". With Resume AI, you'll get a cover letter that will truly make you stand out from the competition and increase your chances of getting hired. Plus, our AI is fast and efficient, so you can focus on other important aspects of your job search.
-          </p>
-          <p>
-            So why wait? Take the first step towards your dream job and get started with Resume AI today!
-          </p>
-        </div>
-      </div>
-
-      {/* Render the modal if it is visible */}
-      {modalVisible && (
-        <div id="modal" className="modal" ref={modalRef}>
-          {
-            clDisplay === 1 && <img src={coverletterdisplay1} alt="Resume written by AI" />
-          }
-          {
-            clDisplay === 2 && <img src={coverletterdisplay2} alt="Resume written by AI" />
-          }
-          {
-            clDisplay === 3 && <img src={coverletterdisplay3} alt="Resume written by AI" />
-          }
-        </div>
-      )}
-
-      </div>
-    
-        {/* <div class="recommendations">
-            <div class="recommendation">
-            <h2>Jane Doe</h2>
-            <p>
-                I was very impressed with the resume that Resume AI wrote for me. It highlighted my skills and experiences in a way that I never could have done on my own.
-            </p>
+        <div className="resume-pictures-bg">
+          <h2>Some AI-generated examples</h2>
+          <div className="resume-pictures">
+            <div className="resume-picture">
+              <picture> <img src={coverletterdisplay1} /> </picture>
+              <button className='button-preview' onClick={() => showModal(1)}>View</button>   
+              <p>Manager at Apple Inc.</p>
             </div>
-        </div> */}
+            <div className="resume-picture">
+              <picture> <img src={coverletterdisplay2} /> </picture>
+              <button className='button-preview' onClick={() => showModal(2)}>View</button>
+              <p>Online Orderfilling and Delivery at Walmart</p>
+            </div>
+            <div className="resume-picture">
+              <picture> <img src={coverletterdisplay3} /> </picture>
+              <button className='button-preview' onClick={() => showModal(3)}>View</button>
+              <p>Duties Coordinator at FedEx Express</p>
+            </div>
+          </div>
+        </div>
 
+        <div className="card-container">
+          <div className='card'>
+            <img src={openai} className="openAIImg"/>
+            <p>
+              Aren't you tired of spending hours writing and editing your cover letters, only to end up with something that's mediocre at best? We've got the solution for you!
+            </p>
+            <p>
+              Our state-of-the-art AI technology allows you to generate a completely unique and professional cover letter in just minutes. That's right - no more tedious writing and editing, no more settling for something that's just "okay". With Resume AI, you'll get a cover letter that will truly make you stand out from the competition and increase your chances of getting hired. Plus, our AI is fast and efficient, so you can focus on other important aspects of your job search.
+            </p>
+            <p>
+              So why wait? Take the first step towards your dream job and get started with Resume AI today!
+            </p>
+          </div>
+        </div>
+
+        {/* Render the modal if it is visible */}
+        {modalVisible && (
+          <div id="modal" className="modal" ref={modalRef}>
+            {
+              clDisplay === 1 && <img src={coverletterdisplay1} alt="Resume written by AI" />
+            }
+            {
+              clDisplay === 2 && <img src={coverletterdisplay2} alt="Resume written by AI" />
+            }
+            {
+              clDisplay === 3 && <img src={coverletterdisplay3} alt="Resume written by AI" />
+            }
+          </div>
+        )}
+
+      </div>
       <Footer/> 
     </div>
   );

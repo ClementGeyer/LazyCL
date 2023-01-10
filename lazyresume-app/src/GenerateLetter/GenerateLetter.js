@@ -41,10 +41,6 @@ const GenerateLetter = ({letters, formData}) => {
         }
     });
 
-    useEffect(() => {
-        console.log(letters);
-    }, [letters])
-
     // Create Document Component
     const CreatePDF = (letter) => (
         <Document>
