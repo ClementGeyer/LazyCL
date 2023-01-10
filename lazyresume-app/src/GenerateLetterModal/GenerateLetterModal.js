@@ -118,6 +118,7 @@ const GenerateLetterModal = () => {
                 max_tokens: 2000,
             },
         );
+        console.log(res.data.choices)
         setLetters(res.data.choices);
     };
 
@@ -240,12 +241,12 @@ const GenerateLetterModal = () => {
                         )}
                         { 
                             step <= 3 && <button onClick={handleNext} className="standard-button button-next">
-                                <i class="fa-solid fa-arrow-right"></i>
+                                <i className="fa-solid fa-arrow-right"></i>
                             </button>
                         }
                         { 
                             step >= 1 && step <= 3 && <button onClick={handlePrevious} className="standard-button button-previous">
-                                <i class="fa-solid fa-arrow-left"></i>
+                                <i className="fa-solid fa-arrow-left"></i>
                             </button>
                         }
                         {

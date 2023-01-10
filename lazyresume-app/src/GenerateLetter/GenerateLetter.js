@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Page, Text, View, Document, StyleSheet, PDFViewer, PDFDownloadLink } from '@react-pdf/renderer';
 import './GenerateLetter.css'
 import loading from '../images/loading.gif'
+import getStripe from '../lib/getStripe';
 
 const GenerateLetter = ({letters, formData}) => {
     
     const [hasPayed, setHasPayed] = useState(false);
     const [clientSecret, setClientSecret] = useState();
+    const [message, setMessage] = useState("");
 
     // Create styles
     const styles = StyleSheet.create({
@@ -39,6 +41,10 @@ const GenerateLetter = ({letters, formData}) => {
         }
     });
 
+    useEffect(() => {
+        console.log(letters);
+    }, [letters])
+
     // Create Document Component
     const CreatePDF = (letter) => (
         <Document>
@@ -54,12 +60,38 @@ const GenerateLetter = ({letters, formData}) => {
         </Document>
     );
 
-    const handleOpenStripeWindow = async() => {
-        window.open("https://buy.stripe.com/6oE16k0ygbLvd3O144", '_blank');
-        const response = await fetch('http://localhost:3001/secret');
-        const secret = await response.json();
-        setClientSecret(secret);
-    };
+    async function handleCheckout() {
+        const stripe = await getStripe();
+        const { error } = await stripe.redirectToCheckout({
+            lineItems: [
+                {
+                    price: 'price_1MLv3iEod1kaz3ppfvP5xm0P',
+                    quantity: 1,
+                },
+            ],
+                mode: 'payment',
+                successUrl: `http://localhost:3000/success`,
+                cancelUrl: `http://localhost:3000/cancel`,
+        });
+        console.warn(error.message);
+    }
+ 
+    useEffect(() => {
+        // Check to see if this is a redirect back from Checkout
+        const query = new URLSearchParams(window.location.search);
+        
+        if (query.get("success")) {
+            setMessage(" Yay! Order placed! 🛒 You will receive an email confirmation confirming your order.");
+            setHasPayed(true);
+        }
+        
+        if (query.get("canceled")) {
+            setMessage(
+                "Order canceled -- please try again."
+            );
+            setHasPayed(false);
+        }
+    }, []);
 
     return(
         <div className="generateLetter" style={{ height: hasPayed ? '70%' : '30%' }}>
@@ -94,11 +126,11 @@ const GenerateLetter = ({letters, formData}) => {
                         </div>
                     </div>
             }
-            { letters.length > 0 && <button className="standard-button pay-button" onClick={handleOpenStripeWindow}>
-                <i class="fa-solid fa-lock"></i>
-                <div className="separation-bar"></div>
-                $0.99
-            </button>}
+            { letters.length > 0 && <button className="standard-button pay-button" onClick={handleCheckout}>
+                    <i className="fa-solid fa-lock"></i>
+                    <div className="separation-bar"></div>
+                    $0.99
+                </button>}
             { !hasPayed && <h3>Pay $0.99 to unlock 3 variants of your cover letter</h3> }
         </div>
     );
