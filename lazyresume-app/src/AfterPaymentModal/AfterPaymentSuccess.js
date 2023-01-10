@@ -1,0 +1,27 @@
+import React from "react";
+import './AfterPaymentSuccess.css'
+
+const AfterPaymentSuccess = () => {
+
+    const closeModal = () => {
+        window.location.href = 'http://localhost:3000'
+    };
+
+    return(
+        <div className="afterPaymentSuccess">
+            <div className="afterPaymentModalContent">
+                <button onClick={closeModal} className="button-close">&times;</button>
+                <h2>Your payment has been accepted</h2>
+                <p>The letters will be sent to the e-mail address you specified in the payment page.</p>
+                <div class="wrapperSuccess"> 
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default AfterPaymentSuccess;

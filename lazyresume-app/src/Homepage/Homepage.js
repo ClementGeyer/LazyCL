@@ -9,7 +9,8 @@ import technology from '../images/technology.png'
 import openai from '../images/OpenAI_Logo.svg'
 import Footer from '../Footer/Footer';
 import GenerateLetterModal from '../GenerateLetterModal/GenerateLetterModal';
-import AfterPaymentModal from '../AfterPaymentModal/AfterPaymentModal';
+import AfterPaymentSuccess from '../AfterPaymentModal/AfterPaymentSuccess';
+import AfterPaymentCancel from '../AfterPaymentCancel/AfterPaymentCancel';
 
 function HomePage() {
 
@@ -86,7 +87,8 @@ function HomePage() {
 
         <GenerateLetterModal />
 
-        { (afterPaymentStatus === "success" || afterPaymentStatus === "cancel" ) && <AfterPaymentModal status={afterPaymentStatus}/> }
+        { afterPaymentStatus === "success" && <AfterPaymentSuccess /> }
+        { afterPaymentStatus === "cancel" && <AfterPaymentCancel /> }
 
         <div className="resume-pictures-bg">
           <h2>Some AI-generated examples</h2>

@@ -1,4 +1,4 @@
-.afterPaymentModal {
+.afterPaymentSuccess {
     position: fixed;
     z-index: 3;
     left: 0;
@@ -9,7 +9,7 @@
     background-color: rgba(0, 0, 0, 0.5);
 }
   
-.afterPaymentModal .afterPaymentModalContent {
+.afterPaymentSuccess .afterPaymentModalContent {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -26,16 +26,17 @@
     border: 5px solid var(--dark-main-color);
 }
 
-.afterPaymentModal .afterPaymentModalContent h2 {
+.afterPaymentSuccess .afterPaymentModalContent h2 {
     margin-top: 2rem;
 }
 
-.afterPaymentModal .afterPaymentModalContent p {
+.afterPaymentSuccess .afterPaymentModalContent p {
+    margin-top: 1rem;
     color: var(--main-color);
     font-size: 12px;
 }
 
-.afterPaymentModal .afterPaymentModalContent .button-close {
+.afterPaymentSuccess .afterPaymentModalContent .button-close {
     background-color: transparent;
     border: none;
     font-size: 20px;
@@ -48,14 +49,14 @@
 
 *{padding:0;margin:0}
 
-.wrapper{
-    padding-top: 6rem;
+.afterPaymentSuccess .wrapperSuccess{
+    padding-top: 5rem;
     display:flex;
     justify-content:center;
     align-items:center;
 }
 
-.checkmark__circle{
+.afterPaymentSuccess .checkmark__circle{
     stroke-dasharray: 166;
     stroke-dashoffset: 166;
     stroke-width: 2;
@@ -65,7 +66,7 @@
     animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards
 }
 
-.checkmark{
+.afterPaymentSuccess .checkmark{
     width: 150px;
     height: 150px;
     border-radius: 50%;
@@ -78,7 +79,7 @@
     animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both
 }
 
-.checkmark__check{
+.afterPaymentSuccess .checkmark__check{
     transform-origin: 50% 50%;
     stroke-dasharray: 48;
     stroke-dashoffset: 48;
@@ -90,51 +91,3 @@
 @keyframes scale{0%, 100%{transform: none}50%{transform: scale3d(1.1, 1.1, 1)}}
 
 @keyframes fill{100%{box-shadow: inset 0px 0px 0px 30px #7ac142}}
-
-.checkmark {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    display: block;
-    stroke-width: 2;
-    stroke: #fff;
-    stroke-miterlimit: 10;
-    box-shadow: inset 0px 0px 0px #de2020;
-    animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
-  }
-  
-  .checkmark_circle {
-    stroke-dasharray: 166;
-    stroke-dashoffset: 166;
-    stroke-width: 2;
-    stroke-miterlimit: 10;
-    stroke: #de2020;
-    fill: #de2020;
-    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
-  }
-  
-  .checkmark_check {
-    transform-origin: 50% 50%;
-    stroke-dasharray: 48;
-    stroke-dashoffset: 48;
-    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
-  }
-  
-  @keyframes stroke {
-    100% {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes scale {
-    0%, 100% {
-      transform: none;
-    }
-    50% {
-      transform: scale3d(1.1, 1.1, 1);
-    }
-  }
-  @keyframes fill {
-    100% {
-      box-shadow: inset 0px 0px 0px 30px #de2020;
-    }
-  }
