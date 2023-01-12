@@ -64,7 +64,7 @@ function HomePage() {
       <div className="homepage">
 
         <h1>LazyCL</h1>
-
+        
         <h2>Get a professional cover letter in minutes with our AI-powered tool.</h2> 
 
         <div className="icon-div">

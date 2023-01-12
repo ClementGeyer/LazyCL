@@ -1,12 +1,16 @@
 const express = require('express');
 const app = express();
 const cors = require('cors');
+require('./dbConnect')();
 
 const stripe = require('stripe')('sk_test_51MJMyZEod1kaz3ppO5jS4meDB2oAw0SCYDSVNbRUWkWUF3ceyLa5iJBM1JKoI60uBN617EwWprInH7T5Sv80g1Nt00Kxn4qMT4');
 
-const secretwebhook = 'whsec_76623d8a14285a94f594450e9f131d6273710a89c22f69a7b4562464d16fe262'
+const endpointSecret = 'whsec_76623d8a14285a94f594450e9f131d6273710a89c22f69a7b4562464d16fe262'
 
 const domain = 'http://localhost:3000';
+
+// Use body-parser to retrieve the raw body as a buffer
+const bodyParser = require('body-parser');
 
 var corsOptions = {
     origin: 'http://localhost:3000',
@@ -30,82 +34,96 @@ app.use(
   })
 );
 
+insert()
+
 app.post('/create-checkout-session', async (req, res) => {
+  insert();
   const session = await stripe.checkout.sessions.create({
-    payment_method_types: [
-      'card'
-    ],
     line_items: [
       {
-        // TODO: replace this with the `price` of the product you want to sell
-        price: 'price_1MLv3iEod1kaz3ppfvP5xm0P',
+        price_data: {
+          currency: 'usd',
+          product_data: {
+            name: 'T-shirt',
+          },
+          unit_amount: 2000,
+        },
         quantity: 1,
       },
     ],
     mode: 'payment',
-    success_url: `${domain}?success=true`,
-    cancel_url: `${domain}?canceled=true`,
+    success_url: 'http://localhost:3000/success',
+    cancel_url: 'http://localhost:3000/cancel',
   });
-  console.log(session.url)
-  res.redirect(303, session.url)
+
+  res.redirect(303, session.url);
 });
 
-// app.get('/config', (req, res) => {
-//   res.send({
-//     publishableKey: process.env.STRIPE_PUBLISHABLE_KEY,
-//   });
-// });
+const createOrder = (session) => {
+  // TODO: fill me in
+  console.log("Creating order", session);
+}
 
+const emailCustomerAboutFailedPayment = (session) => {
+  // TODO: fill me in
+  console.log("Emailing customer", session);
+}
 
-// app.get('/create-payment-intent', async (req, res) => {
-//   try{
-//     const paymentIntent = await stripe.paymentIntents.create({
-//       amount: 1999,
-//       currency: 'usd',
-//     });
-//     res.send({
-//       clientSecret: paymentIntent.client_secret
-//     });
-//   } catch(err) {
-//     return res.status(400).send({
-//       error: {
-//         message: err.message,
-//       },
-//     });
-//   }
-// });
+app.post('/webhook', bodyParser.raw({type: 'application/json'}), (request, response) => {
+  const payload = request.body;
+  const sig = request.headers['stripe-signature'];
 
-// app.post('/webhook', async (req, res) => {
-//   const signature = req.headers['stripe-signature'];
+  let event;
 
-//   let event;
+  try {
+    event = stripe.webhooks.constructEvent(payload, sig, endpointSecret);
+  } catch (err) {
+    console.log(err.message)
+    return response.status(400).send(`Webhook Error: ${err.message}`);
+  }
 
-//   try{
-//     event = stripe.webhooks.constructEvent(
-//       req.rawBody,
-//       signature,
-//       secretwebhook
-//     );
-//   } catch (err) {
-//     console.log(`⚠️  Webhook signature verification failed.`);
-//     return res.sendStatus(400);
-//   }
+  console.log(event)
 
-//   let eventType = event.data.object.status;
+  switch (event.type) {
+    case 'checkout.session.completed': {
+      const session = event.data.object;
+      // Save an order in your database, marked as 'awaiting payment'
+      createOrder(session);
 
-//   if (eventType === 'succeeded') {
-//     // Funds have been captured
-//     // Fulfill any orders, e-mail receipts, etc
-//     // To cancel the payment after capture you will need to issue a Refund (https://stripe.com/docs/api/refunds)
-//     console.log('💰 Payment captured!');
-//     res.status(200);
-//   } else {
-//     console.log('❌ Payment failed.');
-//     res.status(400);
-//   }
-// })
+      // Check if the order is paid (for example, from a card payment)
+      //
+      // A delayed notification payment will have an `unpaid` status, as
+      // you're still waiting for funds to be transferred from the customer's
+      // account.
+      if (session.payment_status === 'paid') {
+        fulfillOrder(session);
+      }
 
-// launch server
+      break;
+    }
+
+    case 'checkout.session.async_payment_succeeded': {
+      const session = event.data.object;
+
+      // Fulfill the purchase...
+      fulfillOrder(session);
+
+      break;
+    }
+
+    case 'checkout.session.async_payment_failed': {
+      const session = event.data.object;
+
+      // Send an email to the customer asking them to retry their order
+      emailCustomerAboutFailedPayment(session);
+
+      break;
+    }
+  }
+
+  response.status(200).end();
+});
+
 app.listen(3001, () => {
   console.log(`Node server listening at http://localhost:3001`);
 });

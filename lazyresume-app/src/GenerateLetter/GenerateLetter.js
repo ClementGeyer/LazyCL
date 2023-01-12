@@ -71,23 +71,6 @@ const GenerateLetter = ({letters, formData}) => {
         });
         console.warn(error.message);
     }
- 
-    useEffect(() => {
-        // Check to see if this is a redirect back from Checkout
-        const query = new URLSearchParams(window.location.search);
-        
-        if (query.get("success")) {
-            setMessage(" Yay! Order placed! 🛒 You will receive an email confirmation confirming your order.");
-            setHasPayed(true);
-        }
-        
-        if (query.get("canceled")) {
-            setMessage(
-                "Order canceled -- please try again."
-            );
-            setHasPayed(false);
-        }
-    }, []);
 
     return(
         <div className="generateLetter" style={{ height: hasPayed ? '70%' : '30%' }}>
