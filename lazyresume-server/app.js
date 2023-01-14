@@ -2,6 +2,7 @@ const express = require('express');
 const app = express();
 const cors = require('cors');
 require('./dbConnect')();
+const { jsPDF } = require("jspdf"); // will automatically load the node version
 
 const stripe = require('stripe')('sk_test_51MJMyZEod1kaz3ppO5jS4meDB2oAw0SCYDSVNbRUWkWUF3ceyLa5iJBM1JKoI60uBN617EwWprInH7T5Sv80g1Nt00Kxn4qMT4');
 
@@ -35,6 +36,38 @@ app.use(
 );
 
 insert()
+
+app.post('/create-pdf', async (req, res) => {
+  const data = req.body;
+  const formData = data.formData;
+  let PDFs = [];
+
+  for (var letter of data.letters){
+    // let test = await pdfMaster.generatePdf("./pdfTemplate.hbs", letter, data.formData, options)
+    const doc = new jsPDF();
+    doc.set
+    doc.text(formData.userName, 10, 10);
+    doc.text(formData.userAddress, 10, 20);
+    doc.text(formData.companyName, 190, 40, {
+      align: 'right'
+    });
+    doc.text(formData.companyAddress, 190, 50, {
+      align: 'right'
+    });
+    let text = doc.splitTextToSize(letter.text, 190);
+    doc.text(text, 10, 70)
+    doc.save("a4.pdf"); // will save the file in the current working directory
+    PDFs.push(doc);
+  }
+
+  PDFs.forEach(buffer => {
+    const pdf = buffer.toString()
+    // console.log(pdf);
+  });
+
+  res.contentType("application/pdf");
+  res.status(200).send(PDFs);
+});
 
 app.post('/create-checkout-session', async (req, res) => {
   insert();
