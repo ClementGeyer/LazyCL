@@ -35,8 +35,6 @@ app.use(
   })
 );
 
-insert()
-
 function createPDF() {
   const data = req.body;
   const formData = data.formData;
@@ -62,26 +60,26 @@ function createPDF() {
 }
 
 app.post('/create-checkout-session', async (req, res) => {
-  insertInfosToDB();
-  const session = await stripe.checkout.sessions.create({
-    line_items: [
-      {
-        price_data: {
-          currency: 'usd',
-          product_data: {
-            name: 'T-shirt',
-          },
-          unit_amount: 2000,
-        },
-        quantity: 1,
-      },
-    ],
-    mode: 'payment',
-    success_url: 'http://localhost:3000/success',
-    cancel_url: 'http://localhost:3000/cancel',
-  });
+  insertInfosToDB(req.body);
+  // const session = await stripe.checkout.sessions.create({
+  //   line_items: [
+  //     {
+  //       price_data: {
+  //         currency: 'usd',
+  //         product_data: {
+  //           name: 'T-shirt',
+  //         },
+  //         unit_amount: 2000,
+  //       },
+  //       quantity: 1,
+  //     },
+  //   ],
+  //   mode: 'payment',
+  //   success_url: 'http://localhost:3000/success',
+  //   cancel_url: 'http://localhost:3000/cancel',
+  // });
 
-  res.redirect(303, session.url);
+  // res.redirect(303, session.url);
 });
 
 const createOrder = (session) => {

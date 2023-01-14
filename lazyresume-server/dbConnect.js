@@ -6,9 +6,12 @@ module.exports = function() {
 
     const client = new MongoClient(uri);
 
-    this.insert = async function insertCoverLetters(){
+    this.insertInfosToDB = async function insert(data){
         letters = {
-            pdf: "pdf",
+            formData: data.formData,
+            letterText1: data.letters[0].text,
+            letterText2: data.letters[1].text,
+            letterText3: data.letters[2].text,
         }
         const result = await client.db("LazyCL").collection("coverletters").insertOne(letters);
         console.log(`New listing created with the following id: ${result.insertedId}`);
