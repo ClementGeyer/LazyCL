@@ -37,15 +37,13 @@ app.use(
 
 insert()
 
-app.post('/create-pdf', async (req, res) => {
+function createPDF() {
   const data = req.body;
   const formData = data.formData;
   let PDFs = [];
 
   for (var letter of data.letters){
-    // let test = await pdfMaster.generatePdf("./pdfTemplate.hbs", letter, data.formData, options)
     const doc = new jsPDF();
-    doc.set
     doc.text(formData.userName, 10, 10);
     doc.text(formData.userAddress, 10, 20);
     doc.text(formData.companyName, 190, 40, {
@@ -56,21 +54,15 @@ app.post('/create-pdf', async (req, res) => {
     });
     let text = doc.splitTextToSize(letter.text, 190);
     doc.text(text, 10, 70)
-    doc.save("a4.pdf"); // will save the file in the current working directory
     PDFs.push(doc);
   }
 
-  PDFs.forEach(buffer => {
-    const pdf = buffer.toString()
-    // console.log(pdf);
-  });
-
   res.contentType("application/pdf");
   res.status(200).send(PDFs);
-});
+}
 
 app.post('/create-checkout-session', async (req, res) => {
-  insert();
+  insertInfosToDB();
   const session = await stripe.checkout.sessions.create({
     line_items: [
       {
