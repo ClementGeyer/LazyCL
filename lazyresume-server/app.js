@@ -14,7 +14,7 @@ const domain = 'http://localhost:3000';
 const bodyParser = require('body-parser');
 
 var corsOptions = {
-    origin: 'http://localhost:3000',
+    origin: ['http://localhost:3000', 'http://localhost:3001', 'https://checkout.stripe.com'],
     optionsSuccessStatus: 200, // For legacy browser support
     methods: "GET, POST"
 }
@@ -75,13 +75,11 @@ app.post('/create-checkout-session', async (req, res) => {
       },
     ],
     mode: 'payment',
-    success_url: 'http://localhost:3000/success',
+    success_url: 'http://localhost:3000/success?id={CHECKOUT_SESSION_ID}',
     cancel_url: 'http://localhost:3000/cancel',
   });
-
-  insertInfosToDB(req.body, session.id);
-
-  res.redirect(303, session.url);
+  // insertInfosToDB(req.body, session.id);
+  res.json({url: session.url})
 });
 
 const createOrder = (session) => {
@@ -98,7 +96,7 @@ app.post('/webhook', bodyParser.raw({type: 'application/json'}), (request, respo
   const payload = request.body;
   const sig = request.headers['stripe-signature'];
 
-  console.log(payload)
+  // console.log('payload', payload)
 
   let event;
 
@@ -109,7 +107,7 @@ app.post('/webhook', bodyParser.raw({type: 'application/json'}), (request, respo
     return response.status(400).send(`Webhook Error: ${err.message}`);
   }
 
-  console.log(event)
+  // console.log('event', event)
 
   switch (event.type) {
     case 'checkout.session.completed': {
