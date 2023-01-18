@@ -21,7 +21,7 @@ module.exports = function() {
     }
 
     this.searchLettersByID = async function search(id){
-        const result = await client.db("LazyCL").collection("coverletters").findOne(id);
+        const result = await client.db("LazyCL").collection("coverletters").findOne({_id: id});
         return result
     }
 }

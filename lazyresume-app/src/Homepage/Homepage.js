@@ -9,8 +9,6 @@ import technology from '../images/technology.png'
 import openai from '../images/OpenAI_Logo.svg'
 import Footer from '../Footer/Footer';
 import GenerateLetterModal from '../GenerateLetterModal/GenerateLetterModal';
-import AfterPaymentSuccess from '../AfterPaymentModal/AfterPaymentSuccess';
-import AfterPaymentCancel from '../AfterPaymentCancel/AfterPaymentCancel';
 import PromotionStrip from '../PromotionStrip/PromotionStrip';
 
 function HomePage() {
@@ -18,12 +16,9 @@ function HomePage() {
   // Declare a state variable to store the modal visibility
   const [modalVisible, setModalVisible] = useState(false);
   const [clDisplay, setClDisplay] = useState(0)
-  const [afterPaymentStatus, setAfterPaymentStatus] = useState();
 
   // Declare a ref for the modal element
   const modalRef = useRef(null);
-
-  console.log('test')
 
   // Define a function to show the modal
   const showModal = (num) => {
@@ -55,14 +50,6 @@ function HomePage() {
     };
   }, []);
 
-  useEffect(() => {
-    const lastSegment = window.location.href.split("/").pop();
-    console.log(lastSegment[0])
-    if(lastSegment[0] === "s" || lastSegment[0] === "c"){
-      setAfterPaymentStatus(lastSegment[0]);
-    }
-  }, [window.location.href])
-
   return (  
     <div>
       <PromotionStrip />
@@ -92,9 +79,6 @@ function HomePage() {
         </div>
 
         <GenerateLetterModal />
-
-        { afterPaymentStatus === "s" && <AfterPaymentSuccess /> }
-        { afterPaymentStatus === "c" && <AfterPaymentCancel /> }
 
         <div className="resume-pictures-bg">
           <h2>Some AI-generated examples</h2>

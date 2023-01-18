@@ -18,21 +18,9 @@ var corsOptions = {
     methods: "GET, POST"
 }
 
-app.use(express.static('.'));
+app.use(express.json());
 
 app.use(cors(corsOptions));
-
-app.use(
-  express.json({
-    // We need the raw body to verify webhook signatures.
-    // Let's compute it only when hitting the Stripe webhook endpoint.
-    verify: function (req, res, buf) {
-      if (req.originalUrl.startsWith('/webhook')) {
-        req.rawBody = buf.toString();
-      }
-    },
-  })
-);
 
 app.post('/create-checkout-session', async (req, res) => {
   
@@ -57,8 +45,8 @@ app.post('/create-checkout-session', async (req, res) => {
   res.json({url: session.url})
 });
 
-app.post('/send-letters', async (req, res) => {
-  const sessionID = req.body
+app.post('/send-letters', bodyParser.json(), async function(req, res) {
+  const sessionID = req.body.token
   const letters =  await searchLettersByID(sessionID);
   
   res.json({pdf: letters})

@@ -1,21 +1,26 @@
-import React, {useEffect, useState} from "react";
+import React, {useState} from "react";
 import './AfterPaymentSuccess.css'
 import jsPDF from "jspdf";
 
 const AfterPaymentSuccess = () => {
 
     const token = window.location.href.split('?id=').pop()
+    const [hasDL, setHasDL] = useState(false);
 
     const closeModal = () => {
         window.location.href = 'http://localhost:3000'
     };
 
-    async function sendLetters(token) {
+    async function sendLetters() {
         await fetch('http://localhost:3001/send-letters', {
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
             method: 'POST',
-            body: {
+            body: JSON.stringify({
                 'token' : token,
-            }
+            })
         })
         .then(res => res.json())
         .then(data => createPDF(data.pdf))
@@ -34,26 +39,26 @@ const AfterPaymentSuccess = () => {
             doc.text(formData.companyAddress, 190, 50, {
                 align: 'right'
             });
-            let text = doc.splitTextToSize(letter.text, 190);
+            let text = doc.splitTextToSize(letter, 190);
             doc.text(text, 10, 70)
             doc.save(i + '-' + token + '.pdf');
             i++;
         }
+        setHasDL(true);
     }
 
     return(
         <div className="afterPaymentSuccess">
             <div className="afterPaymentModalContent">
-                <button onClick={closeModal} className="button-close">&times;</button>
+                {hasDL && <button onClick={closeModal} className="button-close">&times;</button>}
                 <h2>Your payment has been accepted</h2>
-                <p>The letters will be sent to the e-mail address you specified in the payment page.</p>
                 <div className="wrapperSuccess"> 
                     <svg className="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
                         <circle className="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
                         <path className="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
                     </svg>
                 </div>
-                <button className="standard-button dl-button" onClick={() => sendLetters()}>Click here to download pdfs</button>
+                <button className="standard-button dl-button" onClick={() => sendLetters()}>Click here to download the cover letters</button>
             </div>
         </div>
     );
