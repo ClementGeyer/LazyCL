@@ -35,10 +35,11 @@ app.use(
   })
 );
 
-function createPDF() {
-  const data = req.body;
+function createPDF(data) {
   const formData = data.formData;
   let PDFs = [];
+
+  console.log(data.letters)
 
   for (var letter of data.letters){
     const doc = new jsPDF();
@@ -55,8 +56,7 @@ function createPDF() {
     PDFs.push(doc);
   }
 
-  res.contentType("application/pdf");
-  res.status(200).send(PDFs);
+  return PDFs;
 }
 
 app.post('/create-checkout-session', async (req, res) => {
@@ -78,76 +78,20 @@ app.post('/create-checkout-session', async (req, res) => {
     success_url: 'http://localhost:3000/success?id={CHECKOUT_SESSION_ID}',
     cancel_url: 'http://localhost:3000/cancel',
   });
-  // insertInfosToDB(req.body, session.id);
+  insertInfosToDB(req.body, session.id);
   res.json({url: session.url})
 });
 
-const createOrder = (session) => {
-  // TODO: fill me in
-  console.log("Creating order", session);
-}
+app.post('/send-letters', async (req, res) => {
+  const sessionID = req.body
+  const letters =  await searchLettersByID(sessionID);
+  const PDFLetters =  createPDF(letters);
 
-const emailCustomerAboutFailedPayment = (session) => {
-  // TODO: fill me in
-  console.log("Emailing customer", session);
-}
-
-app.post('/webhook', bodyParser.raw({type: 'application/json'}), (request, response) => {
-  const payload = request.body;
-  const sig = request.headers['stripe-signature'];
-
-  // console.log('payload', payload)
-
-  let event;
-
-  try {
-    event = stripe.webhooks.constructEvent(payload, sig, endpointSecret);
-  } catch (err) {
-    console.log(err.message)
-    return response.status(400).send(`Webhook Error: ${err.message}`);
-  }
-
-  // console.log('event', event)
-
-  switch (event.type) {
-    case 'checkout.session.completed': {
-      const session = event.data.object;
-      // Save an order in your database, marked as 'awaiting payment'
-      createOrder(session);
-
-      // Check if the order is paid (for example, from a card payment)
-      //
-      // A delayed notification payment will have an `unpaid` status, as
-      // you're still waiting for funds to be transferred from the customer's
-      // account.
-      if (session.payment_status === 'paid') {
-        fulfillOrder(session);
-      }
-
-      break;
-    }
-
-    case 'checkout.session.async_payment_succeeded': {
-      const session = event.data.object;
-
-      // Fulfill the purchase...
-      fulfillOrder(session);
-
-      break;
-    }
-
-    case 'checkout.session.async_payment_failed': {
-      const session = event.data.object;
-
-      // Send an email to the customer asking them to retry their order
-      emailCustomerAboutFailedPayment(session);
-
-      break;
-    }
-  }
-
-  response.status(200).end();
+  console.log(PDFLetters);
+  
+  res.json({pdf: PDFLetters})
 });
+
 
 app.listen(3001, () => {
   console.log(`Node server listening at http://localhost:3001`);

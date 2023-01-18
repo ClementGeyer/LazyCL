@@ -10,37 +10,9 @@ const GenerateLetter = ({letters, formData}) => {
     const [clientSecret, setClientSecret] = useState();
     const [message, setMessage] = useState("");
 
-    // useEffect(() => {
-    //     if(letters.length > 0){
-    //         fetch('http://localhost:3001/create-checkout-session', {
-    //             method: 'POST',
-    //             headers: { 'Content-Type': 'application/json' },
-    //             body: JSON.stringify({
-    //                 letters: letters,
-    //                 formData: formData
-    //             })
-    //          })
-    //             .then(response => response.json())
-    //             .then(data => console.log(data))
-    //     }
-    // }, [letters])
-
     async function handleCheckout() {
-        // const stripe = await getStripe();
-        // const { error } = await stripe.redirectToCheckout({
-        //     lineItems: [
-        //         {
-        //             price: 'price_1MLv3iEod1kaz3ppfvP5xm0P',
-        //             quantity: 1,
-        //         },
-        //     ],
-        //         mode: 'payment',
-        //         successUrl: `http://localhost:3000/success`,
-        //         cancelUrl: `http://localhost:3000/cancel`,
-        // });
-        // console.warn(error.message);
         if(letters.length > 0){
-            const res = fetch('http://localhost:3001/create-checkout-session', {
+            fetch('http://localhost:3001/create-checkout-session', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -48,11 +20,8 @@ const GenerateLetter = ({letters, formData}) => {
                     formData: formData
                 })
             })
-                .then(response => response.json())
-                .then(data => window.location.href = data.url)
-            const body = await res;
-            // console.log(body)
-            // window.location.href = body.url;
+            .then(response => response.json())
+            .then(data => window.location.href = data.url)
         }
     }
 

@@ -11,6 +11,7 @@ import Footer from '../Footer/Footer';
 import GenerateLetterModal from '../GenerateLetterModal/GenerateLetterModal';
 import AfterPaymentSuccess from '../AfterPaymentModal/AfterPaymentSuccess';
 import AfterPaymentCancel from '../AfterPaymentCancel/AfterPaymentCancel';
+import PromotionStrip from '../PromotionStrip/PromotionStrip';
 
 function HomePage() {
 
@@ -21,6 +22,8 @@ function HomePage() {
 
   // Declare a ref for the modal element
   const modalRef = useRef(null);
+
+  console.log('test')
 
   // Define a function to show the modal
   const showModal = (num) => {
@@ -54,13 +57,16 @@ function HomePage() {
 
   useEffect(() => {
     const lastSegment = window.location.href.split("/").pop();
-    if(lastSegment === "success" || lastSegment === "cancel"){
-      setAfterPaymentStatus(lastSegment);
+    console.log(lastSegment[0])
+    if(lastSegment[0] === "s" || lastSegment[0] === "c"){
+      setAfterPaymentStatus(lastSegment[0]);
     }
   }, [window.location.href])
 
   return (  
     <div>
+      <PromotionStrip />
+
       <div className="homepage">
 
         <h1>LazyCL</h1>
@@ -87,8 +93,8 @@ function HomePage() {
 
         <GenerateLetterModal />
 
-        { afterPaymentStatus === "success" && <AfterPaymentSuccess /> }
-        { afterPaymentStatus === "cancel" && <AfterPaymentCancel /> }
+        { afterPaymentStatus === "s" && <AfterPaymentSuccess /> }
+        { afterPaymentStatus === "c" && <AfterPaymentCancel /> }
 
         <div className="resume-pictures-bg">
           <h2>Some AI-generated examples</h2>

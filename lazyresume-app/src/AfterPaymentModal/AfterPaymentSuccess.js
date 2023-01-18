@@ -3,9 +3,27 @@ import './AfterPaymentSuccess.css'
 
 const AfterPaymentSuccess = () => {
 
+    const token = window.location.href.split('?id=').pop()
+
     const closeModal = () => {
         window.location.href = 'http://localhost:3000'
     };
+
+    if(token){
+        console.log('test')
+        sendLetters(token);
+    }
+
+    async function sendLetters(token) {
+        await fetch('http://localhost:3001/send-letters', {
+            method: 'POST',
+            body: {
+                'token' : token,
+            }
+        })
+        .then(res => res.json())
+        .then(data => console.log(data))
+    }
 
     return(
         <div className="afterPaymentSuccess">

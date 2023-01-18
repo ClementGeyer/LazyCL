@@ -8,18 +8,20 @@ module.exports = function() {
 
     this.insertInfosToDB = async function insert(data, id){
         letters = {
+            _id: id,
             formData: data.formData,
-            letterText1: data.letters[0].text,
-            letterText2: data.letters[1].text,
-            letterText3: data.letters[2].text,
-            stripeSessionID: id,
+            letters: [
+                data.letters[0].text,
+                data.letters[1].text,
+                data.letters[2].text,
+            ]
         }
         const result = await client.db("LazyCL").collection("coverletters").insertOne(letters);
         console.log(`New listing created with the following id: ${result.insertedId}`);
     }
 
-    this.searchByID = async function search(id){
+    this.searchLettersByID = async function search(id){
         const result = await client.db("LazyCL").collection("coverletters").findOne(id);
-        console.log(`Found: ${result}`);
+        return result
     }
 }
