@@ -2,7 +2,6 @@ const express = require('express');
 const app = express();
 const cors = require('cors');
 require('./dbConnect')();
-const { jsPDF } = require("jspdf"); // will automatically load the node version
 
 const stripe = require('stripe')('sk_test_51MJMyZEod1kaz3ppO5jS4meDB2oAw0SCYDSVNbRUWkWUF3ceyLa5iJBM1JKoI60uBN617EwWprInH7T5Sv80g1Nt00Kxn4qMT4');
 
@@ -35,30 +34,6 @@ app.use(
   })
 );
 
-function createPDF(data) {
-  const formData = data.formData;
-  let PDFs = [];
-
-  console.log(data.letters)
-
-  for (var letter of data.letters){
-    const doc = new jsPDF();
-    doc.text(formData.userName, 10, 10);
-    doc.text(formData.userAddress, 10, 20);
-    doc.text(formData.companyName, 190, 40, {
-      align: 'right'
-    });
-    doc.text(formData.companyAddress, 190, 50, {
-      align: 'right'
-    });
-    let text = doc.splitTextToSize(letter.text, 190);
-    doc.text(text, 10, 70)
-    PDFs.push(doc);
-  }
-
-  return PDFs;
-}
-
 app.post('/create-checkout-session', async (req, res) => {
   
   const session = await stripe.checkout.sessions.create({
@@ -85,11 +60,8 @@ app.post('/create-checkout-session', async (req, res) => {
 app.post('/send-letters', async (req, res) => {
   const sessionID = req.body
   const letters =  await searchLettersByID(sessionID);
-  const PDFLetters =  createPDF(letters);
-
-  console.log(PDFLetters);
   
-  res.json({pdf: PDFLetters})
+  res.json({pdf: letters})
 });
 
 

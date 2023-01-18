@@ -1,5 +1,9 @@
-import React from "react";
+import React, {useState} from "react";
 import './AfterPaymentSuccess.css'
+import jsPDF from "jspdf";
+import JSZip from "jszip";
+import JSZipUtils from "jszip-utils";
+import { saveAs } from "file-saver";
 
 const AfterPaymentSuccess = () => {
 
@@ -10,7 +14,6 @@ const AfterPaymentSuccess = () => {
     };
 
     if(token){
-        console.log('test')
         sendLetters(token);
     }
 
@@ -22,8 +25,39 @@ const AfterPaymentSuccess = () => {
             }
         })
         .then(res => res.json())
-        .then(data => console.log(data))
+        .then(data => createPDF(data.pdf))
     }
+
+    function createPDF(data) {
+        const formData = data.formData;
+      
+        for (var letter of data.letters){
+            const doc = new jsPDF();
+            doc.text(formData.userName, 10, 10);
+            doc.text(formData.userAddress, 10, 20);
+            doc.text(formData.companyName, 190, 40, {
+                align: 'right'
+            });
+            doc.text(formData.companyAddress, 190, 50, {
+                align: 'right'
+            });
+            let text = doc.splitTextToSize(letter.text, 190);
+            doc.text(text, 10, 70)
+            console.log('save')
+            if (typeof doc !== 'undefined') {
+                try {
+                    JSZip.file('1-' + token + '.pdf', doc.output('blob'));
+                }
+                catch(err) {
+                    console.log(err);
+                }
+            }
+        }
+
+        JSZip.generateAsync({type:'blob'}).then(function(content) {
+            saveAs(content, '../letters/' + token + '.zip');
+        });
+      }
 
     return(
         <div className="afterPaymentSuccess">
@@ -37,6 +71,7 @@ const AfterPaymentSuccess = () => {
                         <path className="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
                     </svg>
                 </div>
+                <a href={'../letters/' + token + '.zip'}>Click here to download pdfs</a>
             </div>
         </div>
     );
