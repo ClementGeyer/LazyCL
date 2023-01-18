@@ -31,12 +31,16 @@ const AfterPaymentSuccess = () => {
         let i = 1;
         for (var letter of data.letters){
             const doc = new jsPDF();
-            doc.text(formData.userName, 10, 10);
-            doc.text(formData.userAddress, 10, 20);
-            doc.text(formData.companyName, 190, 40, {
+            doc.setFontSize(26)
+            doc.text(formData.userName, 10, 20);
+            doc.setFontSize(18)
+            doc.text(formData.userAddress, 10, 30);
+            doc.setFontSize(26)
+            doc.text(formData.companyName, 200, 50, {
                 align: 'right'
             });
-            doc.text(formData.companyAddress, 190, 50, {
+            doc.setFontSize(18)
+            doc.text(formData.companyAddress, 200, 60, {
                 align: 'right'
             });
             let text = doc.splitTextToSize(letter, 190);
