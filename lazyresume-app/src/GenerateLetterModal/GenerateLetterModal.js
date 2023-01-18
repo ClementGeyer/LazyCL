@@ -118,7 +118,6 @@ const GenerateLetterModal = () => {
                 max_tokens: 2000,
             },
         );
-        console.log(res.data.choices)
         setLetters(res.data.choices);
     };
 

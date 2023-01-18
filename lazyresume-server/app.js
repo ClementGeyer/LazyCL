@@ -5,10 +5,6 @@ require('./dbConnect')();
 
 const stripe = require('stripe')('sk_test_51MJMyZEod1kaz3ppO5jS4meDB2oAw0SCYDSVNbRUWkWUF3ceyLa5iJBM1JKoI60uBN617EwWprInH7T5Sv80g1Nt00Kxn4qMT4');
 
-const endpointSecret = 'whsec_76623d8a14285a94f594450e9f131d6273710a89c22f69a7b4562464d16fe262'
-
-const domain = 'http://localhost:3000';
-
 // Use body-parser to retrieve the raw body as a buffer
 const bodyParser = require('body-parser');
 
@@ -22,8 +18,7 @@ app.use(express.json());
 
 app.use(cors(corsOptions));
 
-app.post('/create-checkout-session', async (req, res) => {
-  
+app.post('/create-checkout-session', async (req, res) => { 
   const session = await stripe.checkout.sessions.create({
     line_items: [
       {
@@ -32,9 +27,9 @@ app.post('/create-checkout-session', async (req, res) => {
           product_data: {
             name: 'Cover Letters',
           },
-          unit_amount: 99,
+          unit_amount: 199,
         },
-        quantity: 3,
+        quantity: 1,
       },
     ],
     mode: 'payment',
