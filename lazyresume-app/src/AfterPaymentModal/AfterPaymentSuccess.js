@@ -1,9 +1,6 @@
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import './AfterPaymentSuccess.css'
 import jsPDF from "jspdf";
-import JSZip from "jszip";
-import JSZipUtils from "jszip-utils";
-import { saveAs } from "file-saver";
 
 const AfterPaymentSuccess = () => {
 
@@ -12,10 +9,6 @@ const AfterPaymentSuccess = () => {
     const closeModal = () => {
         window.location.href = 'http://localhost:3000'
     };
-
-    if(token){
-        sendLetters(token);
-    }
 
     async function sendLetters(token) {
         await fetch('http://localhost:3001/send-letters', {
@@ -30,7 +23,7 @@ const AfterPaymentSuccess = () => {
 
     function createPDF(data) {
         const formData = data.formData;
-      
+        let i = 1;
         for (var letter of data.letters){
             const doc = new jsPDF();
             doc.text(formData.userName, 10, 10);
@@ -43,21 +36,10 @@ const AfterPaymentSuccess = () => {
             });
             let text = doc.splitTextToSize(letter.text, 190);
             doc.text(text, 10, 70)
-            console.log('save')
-            if (typeof doc !== 'undefined') {
-                try {
-                    JSZip.file('1-' + token + '.pdf', doc.output('blob'));
-                }
-                catch(err) {
-                    console.log(err);
-                }
-            }
+            doc.save(i + '-' + token + '.pdf');
+            i++;
         }
-
-        JSZip.generateAsync({type:'blob'}).then(function(content) {
-            saveAs(content, '../letters/' + token + '.zip');
-        });
-      }
+    }
 
     return(
         <div className="afterPaymentSuccess">
@@ -71,7 +53,7 @@ const AfterPaymentSuccess = () => {
                         <path className="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
                     </svg>
                 </div>
-                <a href={'../letters/' + token + '.zip'}>Click here to download pdfs</a>
+                <button className="standard-button dl-button" onClick={() => sendLetters()}>Click here to download pdfs</button>
             </div>
         </div>
     );
