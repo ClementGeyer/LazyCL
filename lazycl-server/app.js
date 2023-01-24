@@ -5,7 +5,7 @@ import { insertLetters } from './functions/src/index.ts';
 
 const app = express();
 
-const stripe = require('stripe')('sk_test_51MJMyZEod1kaz3ppO5jS4meDB2oAw0SCYDSVNbRUWkWUF3ceyLa5iJBM1JKoI60uBN617EwWprInH7T5Sv80g1Nt00Kxn4qMT4');
+const stripe = require('stripe')('');
 
 // Use body-parser to retrieve the raw body as a buffer
 const bodyParser = require('body-parser');
