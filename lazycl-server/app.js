@@ -1,25 +1,9 @@
-import * as functions from 'firebase-functions';
-import * as admin from 'firebase-admin';
 const express = require('express');
 const cors = require('cors');
-
-//initialize firebase inorder to access its services
-admin.initializeApp(functions.config().firebase);
+require('./dbConnect')();
+import { insertLetters } from './functions/src/index.ts';
 
 const app = express();
-const main = express();
-
-//add the path to receive request and set json as bodyParser to process the body 
-main.use('/api/v1', app);
-main.use(bodyParser.json());
-main.use(bodyParser.urlencoded({ extended: false }));
-
-//initialize the database and the collection 
-const db = admin.firestore();
-const lettersCollection = 'coverletters';
-
-//define google cloud function name
-export const webApi = functions.https.onRequest(main);
 
 const stripe = require('stripe')('sk_test_51MJMyZEod1kaz3ppO5jS4meDB2oAw0SCYDSVNbRUWkWUF3ceyLa5iJBM1JKoI60uBN617EwWprInH7T5Sv80g1Nt00Kxn4qMT4');
 
@@ -54,21 +38,7 @@ app.post('/create-checkout-session', async (req, res) => {
     success_url: 'http://localhost:3000/success?id={CHECKOUT_SESSION_ID}',
     cancel_url: 'http://localhost:3000/cancel',
   });
-  try {
-    const coverletters = {
-        id: session.id,
-        formData: req.body.formData,
-        letters: [
-          req.body.letters[0].text,
-          req.body.letters[1].text,
-          req.body.letters[2].text,
-        ],
-    }
-    await db.collection(lettersCollection).add(coverletters);
-    console.log(`Created a new listing: ${session.id}`);
-  } catch (error) {
-      res.status(400).send(`Error: cover letter listing creation`)
-  }
+  insertLetters(req.body);
   res.json({url: session.url})
 });
 
