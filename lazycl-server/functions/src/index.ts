@@ -60,10 +60,10 @@ exports.stripe = functions.https.onCall(async (data, context) => {
             },
         ],
         mode: "payment",
-        success_url: "http://localhost:3000/success?id={CHECKOUT_SESSION_ID}",
-        cancel_url: "http://localhost:3000/cancel",
+        success_url: "https://lazycl.web.app/success?id={CHECKOUT_SESSION_ID}",
+        cancel_url: "https://lazycl.web.app/cancel",
     });
-    return session.id;
+    return session.url;
 });
 
 app.post("/create-checkout-session", insertLetters);

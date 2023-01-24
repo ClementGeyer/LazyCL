@@ -2,41 +2,31 @@ import React from 'react';
 import './GenerateLetter.css'
 import loading from '../images/loading.gif'
 import axios from 'axios';
+import { initializeApp } from 'firebase/app';
+import { getFunctions, httpsCallable } from 'firebase/functions';
 
 const GenerateLetter = ({letters, formData}) => {
 
-    // const firebaseConfig = {
-    //     apiKey: "AIzaSyCmmMlxHlHbagocYN6w9VYF-gtDT6u5YL0",
-    //     authDomain: "lazycl.firebaseapp.com",
-    //     projectId: "lazycl",
-    //     storageBucket: "lazycl.appspot.com",
-    //     messagingSenderId: "1064002362545",
-    //     appId: "1:1064002362545:web:6c2c837aba303a16805690",
-    //     measurementId: "G-R1KTGX91T0"
-    // };
+    const app = initializeApp({
+        apiKey: "AIzaSyCmmMlxHlHbagocYN6w9VYF-gtDT6u5YL0",
+        authDomain: "lazycl.firebaseapp.com",
+        projectId: "lazycl",
+        storageBucket: "lazycl.appspot.com",
+        messagingSenderId: "1064002362545",
+        appId: "1:1064002362545:web:6c2c837aba303a16805690",
+        measurementId: "G-R1KTGX91T0"
+    });
+
+    const functions = getFunctions(app);
 
     async function handleCheckout() {
         if(letters.length > 0){
-            axios({
-                method: 'get',
-                url: 'https://us-central1-lazycl.cloudfunctions.net/stripe',
-            })
-              .then((response) => {
-                console.log(response.data);
-              })
-              .catch((error) => {
-                console.log(error);
-              });
-            // fetch('http://localhost:3001/create-checkout-session', {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json' },
-            //     body: JSON.stringify({
-            //         letters: letters,
-            //         formData: formData
-            //     })
-            // })
-            // .then(response => response.json())
-            // .then(data => window.location.href = data.url)
+            const createCheckoutSession = httpsCallable(functions, 'stripe')
+            createCheckoutSession()
+                .then(response => window.location.href = response.data)
+                .catch((error) => {
+                    console.log(error);
+                });
         }
     }
 
