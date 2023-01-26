@@ -1,21 +1,9 @@
 import * as admin from "firebase-admin";
 import * as functions from "firebase-functions";
 import * as express from "express";
-import {Response} from "express";
 
 const app = express();
 /* eslint-disable */
-
-type EntryType = {
-    id: string,
-    formData: object,
-    letters: Array<string>,
-};
-
-type Request = {
-    body: EntryType,
-    params: { entryId: string },
-};
 
 admin.initializeApp({
   credential: admin.credential.cert({
@@ -28,21 +16,17 @@ admin.initializeApp({
 
 const db = admin.firestore();
 
-const insertLetters = async (req: Request, res: Response) => {
-    const {id, formData, letters} = req.body;
-    try {
-        const entry = db.collection("CoverLetters").doc(id);
-        const entryObject = {
-            id: id,
-            formData,
-            letters,
-        };
+// const insertLetters = async(req: any, id: string) => {
+//     const {formData, letters} = req.body;
+//     const entry = db.collection("CoverLetters").doc(id);
+//     const entryObject = {
+//         id: "aaa",
+//         formData,
+//         letters,
+//     };
 
-        await entry.set(entryObject);
-    } catch (error) {
-        res.status(500).json("nope");
-    }
-};
+//     await entry.set(entryObject);
+// };
 
 exports.stripe = functions.https.onCall(async (data, context) => {
     const stripe = require("stripe")(functions.config().stripe.secret_key);
@@ -63,9 +47,14 @@ exports.stripe = functions.https.onCall(async (data, context) => {
         success_url: "https://lazycl.web.app/success?id={CHECKOUT_SESSION_ID}",
         cancel_url: "https://lazycl.web.app/cancel",
     });
-    return session.url;
+    const parsedData = JSON.parse(data.body)
+    const entry = db.collection("CoverLetters").doc(session.id);
+    const entryObject = {
+        id: session.id,
+        formData: parsedData.formData,
+        letters: parsedData.letters,
+    };
+    entry.set(entryObject)
 });
-
-app.post("/create-checkout-session", insertLetters);
 
 exports.app = functions.https.onRequest(app);

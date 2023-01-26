@@ -1,7 +1,6 @@
 import React from 'react';
 import './GenerateLetter.css'
 import loading from '../images/loading.gif'
-import axios from 'axios';
 import { initializeApp } from 'firebase/app';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 
@@ -22,11 +21,21 @@ const GenerateLetter = ({letters, formData}) => {
     async function handleCheckout() {
         if(letters.length > 0){
             const createCheckoutSession = httpsCallable(functions, 'stripe')
-            createCheckoutSession()
-                .then(response => window.location.href = response.data)
-                .catch((error) => {
-                    console.log(error);
-                });
+            createCheckoutSession({
+                body: JSON.stringify({
+                    formData: formData,
+                    letters: letters,
+                })
+            })
+            .then(response => {
+                console.log(response)
+                // if(response.data) {
+                //     window.location.href = response.data.url
+                // }
+            })
+            .catch((error) => {
+                console.log(error);
+            });
         }
     }
 
