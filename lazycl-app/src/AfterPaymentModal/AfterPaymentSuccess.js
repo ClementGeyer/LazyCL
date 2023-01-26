@@ -1,34 +1,50 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import './AfterPaymentSuccess.css'
 import jsPDF from "jspdf";
+import { initializeApp } from 'firebase/app';
+import { getFunctions, httpsCallable } from 'firebase/functions';
 
 const AfterPaymentSuccess = () => {
 
     const token = window.location.href.split('?id=').pop()
     const [hasDL, setHasDL] = useState(false);
+    const [lettersRawText, setLettersRawText] = useState();
+
+    useEffect(() => {
+        if(lettersRawText){
+            createPDF(lettersRawText.data)
+        }
+    }, [lettersRawText])
 
     const closeModal = () => {
         window.location.href = 'http://localhost:3000'
     };
 
+    const app = initializeApp({
+        apiKey: "AIzaSyCmmMlxHlHbagocYN6w9VYF-gtDT6u5YL0",
+        authDomain: "lazycl.firebaseapp.com",
+        projectId: "lazycl",
+        storageBucket: "lazycl.appspot.com",
+        messagingSenderId: "1064002362545",
+        appId: "1:1064002362545:web:6c2c837aba303a16805690",
+        measurementId: "G-R1KTGX91T0"
+    });
+
+    const functions = getFunctions(app);
+
     async function sendLetters() {
-        await fetch('http://localhost:3001/send-letters', {
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            },
-            method: 'POST',
+        const getLettersText = httpsCallable(functions, 'getLettersText')
+        getLettersText({
             body: JSON.stringify({
-                'token' : token,
+                id: token
             })
-        })
-        .then(res => res.json())
-        .then(data => createPDF(data.pdf))
+        }).then(response => setLettersRawText(response))
     }
 
     function createPDF(data) {
         const formData = data.formData;
         let i = 1;
+        console.log(data)
         for (var letter of data.letters){
             const doc = new jsPDF();
             doc.setFontSize(26)
@@ -43,7 +59,7 @@ const AfterPaymentSuccess = () => {
             doc.text(formData.companyAddress, 200, 60, {
                 align: 'right'
             });
-            let text = doc.splitTextToSize(letter, 190);
+            let text = doc.splitTextToSize(letter.text, 190);
             doc.text(text, 10, 70)
             doc.save(i + '-' + token + '.pdf');
             i++;

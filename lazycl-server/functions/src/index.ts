@@ -44,7 +44,7 @@ exports.stripe = functions.https.onCall(async (data, context) => {
             },
         ],
         mode: "payment",
-        success_url: "https://lazycl.web.app/success?id={CHECKOUT_SESSION_ID}",
+        success_url: "http://localhost:3000/success?id={CHECKOUT_SESSION_ID}",
         cancel_url: "https://lazycl.web.app/cancel",
     });
     const parsedData = JSON.parse(data.body)
@@ -56,6 +56,18 @@ exports.stripe = functions.https.onCall(async (data, context) => {
     };
     entry.set(entryObject)
     return session.url;
+});
+
+exports.getLettersText = functions.https.onCall(async (data, context) => {
+    const id = JSON.parse(data.body).id
+    const docRef = db.collection("CoverLetters").doc(id);
+    let lettersRaw;
+    await docRef.get().then((doc) => {
+        if(doc.exists){
+            lettersRaw = doc.data();
+        }
+    })
+    return lettersRaw
 });
 
 exports.app = functions.https.onRequest(app);
