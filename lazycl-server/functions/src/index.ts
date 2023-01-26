@@ -55,6 +55,7 @@ exports.stripe = functions.https.onCall(async (data, context) => {
         letters: parsedData.letters,
     };
     entry.set(entryObject)
+    return session.url;
 });
 
 exports.app = functions.https.onRequest(app);

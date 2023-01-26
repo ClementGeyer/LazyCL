@@ -28,10 +28,9 @@ const GenerateLetter = ({letters, formData}) => {
                 })
             })
             .then(response => {
-                console.log(response)
-                // if(response.data) {
-                //     window.location.href = response.data.url
-                // }
+                if(response.data) {
+                    window.location.href = response.data
+                }
             })
             .catch((error) => {
                 console.log(error);
