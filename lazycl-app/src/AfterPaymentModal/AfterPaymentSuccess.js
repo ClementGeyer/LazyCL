@@ -1,8 +1,7 @@
 import React, {useState, useEffect} from "react";
 import './AfterPaymentSuccess.css'
 import jsPDF from "jspdf";
-import { initializeApp } from 'firebase/app';
-import { getFunctions, httpsCallable } from 'firebase/functions';
+import { getLettersText } from "../firestore/firestore";
 
 const AfterPaymentSuccess = () => {
 
@@ -17,23 +16,10 @@ const AfterPaymentSuccess = () => {
     }, [lettersRawText])
 
     const closeModal = () => {
-        window.location.href = 'http://localhost:3000'
+        window.location.href = 'http://lazycl.web.app'
     };
 
-    const app = initializeApp({
-        apiKey: "AIzaSyCmmMlxHlHbagocYN6w9VYF-gtDT6u5YL0",
-        authDomain: "lazycl.firebaseapp.com",
-        projectId: "lazycl",
-        storageBucket: "lazycl.appspot.com",
-        messagingSenderId: "1064002362545",
-        appId: "1:1064002362545:web:6c2c837aba303a16805690",
-        measurementId: "G-R1KTGX91T0"
-    });
-
-    const functions = getFunctions(app);
-
     async function sendLetters() {
-        const getLettersText = httpsCallable(functions, 'getLettersText')
         getLettersText({
             body: JSON.stringify({
                 id: token
@@ -44,7 +30,6 @@ const AfterPaymentSuccess = () => {
     function createPDF(data) {
         const formData = data.formData;
         let i = 1;
-        console.log(data)
         for (var letter of data.letters){
             const doc = new jsPDF();
             doc.setFontSize(26)
