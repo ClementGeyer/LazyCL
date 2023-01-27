@@ -16,19 +16,7 @@ admin.initializeApp({
 
 const db = admin.firestore();
 
-// const insertLetters = async(req: any, id: string) => {
-//     const {formData, letters} = req.body;
-//     const entry = db.collection("CoverLetters").doc(id);
-//     const entryObject = {
-//         id: "aaa",
-//         formData,
-//         letters,
-//     };
-
-//     await entry.set(entryObject);
-// };
-
-exports.stripe = functions.https.onCall(async (data, context) => {
+exports.createCheckoutSession = functions.https.onCall(async (data, context) => {
     const stripe = require("stripe")(functions.config().stripe.secret_key);
     const session = await stripe.checkout.sessions.create({
         line_items: [
@@ -44,7 +32,7 @@ exports.stripe = functions.https.onCall(async (data, context) => {
             },
         ],
         mode: "payment",
-        success_url: "http://localhost:3000/success?id={CHECKOUT_SESSION_ID}",
+        success_url: "http://lazycl.web.app/success?id={CHECKOUT_SESSION_ID}",
         cancel_url: "https://lazycl.web.app/cancel",
     });
     const parsedData = JSON.parse(data.body)
