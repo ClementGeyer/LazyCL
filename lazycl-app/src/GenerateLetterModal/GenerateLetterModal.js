@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import './GenerateLetterModal.css';
 import GenerateLetter from '../GenerateLetter/GenerateLetter'
 import { Configuration, OpenAIApi } from "openai";
+import { getOpenAIGenerationKey } from '../firestore/firestore';
 
 const GenerateLetterModal = () => { 
     const [modalVisible, setModalVisible] = useState(false);
@@ -21,7 +22,7 @@ const GenerateLetterModal = () => {
     });
 
     const configuration = new Configuration({
-        apiKey: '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',
+        getOpenAIGenerationKey
     });
 
     const openai = new OpenAIApi(configuration);
