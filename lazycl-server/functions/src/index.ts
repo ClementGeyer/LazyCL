@@ -3,7 +3,6 @@ import * as functions from "firebase-functions";
 import * as express from "express";
 
 const app = express();
-/* eslint-disable */
 
 admin.initializeApp({
   credential: admin.credential.cert({
@@ -16,7 +15,8 @@ admin.initializeApp({
 
 const db = admin.firestore();
 
-exports.createCheckoutSession = functions.https.onCall(async (data, context) => {
+exports.createCheckoutSession = functions.https.onCall(async (data) => {
+    // eslint-disable-next-line  @typescript-eslint/no-var-requires
     const stripe = require("stripe")(functions.config().stripe.secret_key);
     const session = await stripe.checkout.sessions.create({
         line_items: [
@@ -35,27 +35,47 @@ exports.createCheckoutSession = functions.https.onCall(async (data, context) => 
         success_url: "http://lazycl.web.app/success?id={CHECKOUT_SESSION_ID}",
         cancel_url: "https://lazycl.web.app/cancel",
     });
-    const parsedData = JSON.parse(data.body)
+    const parsedData = JSON.parse(data.body);
     const entry = db.collection("CoverLetters").doc(session.id);
     const entryObject = {
         id: session.id,
         formData: parsedData.formData,
         letters: parsedData.letters,
     };
-    entry.set(entryObject)
+    entry.set(entryObject);
     return session.url;
 });
 
-exports.getLettersText = functions.https.onCall(async (data, context) => {
-    const id = JSON.parse(data.body).id
+exports.getLettersText = functions.https.onCall(async (data) => {
+    const id = JSON.parse(data.body).id;
     const docRef = db.collection("CoverLetters").doc(id);
     let lettersRaw;
     await docRef.get().then((doc) => {
-        if(doc.exists){
+        if (doc.exists) {
             lettersRaw = doc.data();
         }
-    })
-    return lettersRaw
+    });
+    return lettersRaw;
+});
+
+const openaiGenerationKey = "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";
+
+exports.getOpenAIGenerationKey = functions.https.onCall(async () => {
+    return openaiGenerationKey;
+});
+
+const firestoreInitializeInfos = {
+    apiKey: "AIzaSyCmmMlxHlHbagocYN6w9VYF-gtDT6u5YL0",
+    authDomain: "lazycl.firebaseapp.com",
+    projectId: "lazycl",
+    storageBucket: "lazycl.appspot.com",
+    messagingSenderId: "1064002362545",
+    appId: "1:1064002362545:web:6c2c837aba303a16805690",
+    measurementId: "G-R1KTGX91T0",
+};
+
+exports.getFirestoreInitializeInfos = functions.https.onCall(async () => {
+    return firestoreInitializeInfos;
 });
 
 exports.app = functions.https.onRequest(app);
