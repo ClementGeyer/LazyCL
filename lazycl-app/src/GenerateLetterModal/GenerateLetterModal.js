@@ -21,11 +21,17 @@ const GenerateLetterModal = () => {
         userAddress: '',
     });
 
-    const configuration = new Configuration({
-        getOpenAIGenerationKey
-    });
+    async function getOpenAI() {
+        const openai = await getOpenAIGenerationKey()
+            .then((res) => {
+                const configuration = new Configuration({ apiKey: res.data });
 
-    const openai = new OpenAIApi(configuration);
+                const openai = new OpenAIApi(configuration);
+
+                return openai;
+            });   
+        return openai; 
+    }
 
     const showModal = () => {
         document.body.classList.add('no-scroll');
@@ -110,6 +116,7 @@ const GenerateLetterModal = () => {
     };
 
     const generateLetter = async () => {
+        const openai = await getOpenAI();
         let prompt = "Create a cover letter for a " + formData.jobTitle + " , the company is " + formData.companyName + " and the address is " + formData.companyAddress + ", my employer name is " + formData.employerName + ", my name is " + formData.userName + " and I have " + formData.jobExperience + " years of experience " + " , one of my biggest quality at this job is " + formData.jobQualities + ", the description for the job is : " + formData.jobDescription;
         const res = await openai.createCompletion(
             {
