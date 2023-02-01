@@ -64,18 +64,4 @@ exports.getOpenAIGenerationKey = functions.https.onCall(async () => {
     return openaiGenerationKey;
 });
 
-const firestoreInitializeInfos = {
-    apiKey: "AIzaSyCmmMlxHlHbagocYN6w9VYF-gtDT6u5YL0",
-    authDomain: "lazycl.firebaseapp.com",
-    projectId: "lazycl",
-    storageBucket: "lazycl.appspot.com",
-    messagingSenderId: "1064002362545",
-    appId: "1:1064002362545:web:6c2c837aba303a16805690",
-    measurementId: "G-R1KTGX91T0",
-};
-
-exports.getFirestoreInitializeInfos = functions.https.onCall(async () => {
-    return firestoreInitializeInfos;
-});
-
 exports.app = functions.https.onRequest(app);
