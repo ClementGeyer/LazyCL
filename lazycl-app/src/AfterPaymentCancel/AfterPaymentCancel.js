@@ -4,7 +4,7 @@ import './AfterPaymentCancel.css'
 const AfterPaymentCancel = () => {
 
     const closeModal = () => {
-        window.location.href = 'http://lazycl.web.app'
+        window.location.href = process.env.DOMAIN_NAME
     };
 
     return(

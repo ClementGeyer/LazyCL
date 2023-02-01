@@ -16,7 +16,7 @@ const AfterPaymentSuccess = () => {
     }, [lettersRawText])
 
     const closeModal = () => {
-        window.location.href = 'http://lazycl.web.app'
+        window.location.href = process.env.DOMAIN_NAME
     };
 
     async function sendLetters() {
