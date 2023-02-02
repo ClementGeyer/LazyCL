@@ -1,9 +1,9 @@
 import React, {useState, useEffect} from "react";
-import './AfterPaymentSuccess.css'
+import './PaymentSuccess.css'
 import jsPDF from "jspdf";
 import { getLettersText } from "../firestore/firestore";
 
-const AfterPaymentSuccess = () => {
+const PaymentSuccess = () => {
 
     const token = window.location.href.split('?id=').pop()
     const [hasDL, setHasDL] = useState(false);
@@ -15,7 +15,7 @@ const AfterPaymentSuccess = () => {
         }
     }, [lettersRawText])
 
-    const closeModal = () => {
+    const returnHome = () => {
         window.location.href = process.env.DOMAIN_NAME
     };
 
@@ -53,9 +53,9 @@ const AfterPaymentSuccess = () => {
     }
 
     return(
-        <div className="afterPaymentSuccess">
-            <div className="afterPaymentModalContent">
-                {hasDL && <button onClick={closeModal} className="button-close">&times;</button>}
+        <div className="paymentSuccess">
+            <div className="paymentSuccessContent">
+                {hasDL && <button onClick={returnHome} className="button-close">&times;</button>}
                 <h2>Your payment has been accepted</h2>
                 <div className="wrapperSuccess"> 
                     <svg className="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
@@ -69,4 +69,4 @@ const AfterPaymentSuccess = () => {
     );
 }
 
-export default AfterPaymentSuccess;
+export default PaymentSuccess;

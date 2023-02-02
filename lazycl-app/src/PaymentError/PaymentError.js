@@ -1,16 +1,16 @@
 import React from "react";
-import './AfterPaymentCancel.css'
+import './PaymentError.css'
 
-const AfterPaymentCancel = () => {
+const PaymentError = () => {
 
-    const closeModal = () => {
+    const returnHome = () => {
         window.location.href = process.env.DOMAIN_NAME
     };
 
     return(
-        <div className="afterPaymentCancel">
-            <div className="afterPaymentModalContent">
-                <button onClick={closeModal} className="button-close">&times;</button>
+        <div className="paymentError">
+            <div className="paymentErrorContent">
+                <button onClick={returnHome} className="button-close">&times;</button>
                 <h2>Your payment has been refused</h2>
                 <div class="wrapperCancel"> 
                     <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
@@ -23,4 +23,4 @@ const AfterPaymentCancel = () => {
     );
 }
 
-export default AfterPaymentCancel;
+export default PaymentError;

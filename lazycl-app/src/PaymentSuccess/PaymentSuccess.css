@@ -1,4 +1,4 @@
-.afterPaymentSuccess {
+.paymentSuccess {
     position: fixed;
     z-index: 3;
     left: 0;
@@ -9,7 +9,7 @@
     background-color: rgba(0, 0, 0, 0.5);
 }
   
-.afterPaymentSuccess .afterPaymentModalContent {
+.paymentSuccess .paymentSuccessContent {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -26,17 +26,17 @@
     border: 5px solid var(--dark-main-color);
 }
 
-.afterPaymentSuccess .afterPaymentModalContent h2 {
+.paymentSuccess .paymentSuccessContent h2 {
     margin-top: 2rem;
 }
 
-.afterPaymentSuccess .afterPaymentModalContent p {
+.paymentSuccess .paymentSuccessContent p {
     margin-top: 1rem;
     color: var(--main-color);
     font-size: 12px;
 }
 
-.afterPaymentSuccess .afterPaymentModalContent .button-close {
+.paymentSuccess .paymentSuccessContent .button-close {
     background-color: transparent;
     border: none;
     font-size: 20px;
@@ -49,14 +49,14 @@
 
 *{padding:0;margin:0}
 
-.afterPaymentSuccess .wrapperSuccess{
+.paymentSuccess .wrapperSuccess{
     padding-top: 5rem;
     display:flex;
     justify-content:center;
     align-items:center;
 }
 
-.afterPaymentSuccess .checkmark__circle{
+.paymentSuccess .checkmark__circle{
     stroke-dasharray: 166;
     stroke-dashoffset: 166;
     stroke-width: 2;
@@ -66,7 +66,7 @@
     animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards
 }
 
-.afterPaymentSuccess .checkmark{
+.paymentSuccess .checkmark{
     width: 150px;
     height: 150px;
     border-radius: 50%;
@@ -79,14 +79,14 @@
     animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both
 }
 
-.afterPaymentSuccess .checkmark__check{
+.paymentSuccess .checkmark__check{
     transform-origin: 50% 50%;
     stroke-dasharray: 48;
     stroke-dashoffset: 48;
     animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards
 }
 
-.afterPaymentSuccess .dl-button{
+.paymentSuccess .dl-button{
     margin-top: 5rem;
 }
 
