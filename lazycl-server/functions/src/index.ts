@@ -2,6 +2,9 @@ import * as admin from "firebase-admin";
 import * as functions from "firebase-functions";
 import * as express from "express";
 
+// eslint-disable-next-line  @typescript-eslint/no-var-requires
+require("dotenv").config({path: "../.env"});
+
 const app = express();
 
 admin.initializeApp({
@@ -10,7 +13,7 @@ admin.initializeApp({
     projectId: functions.config().project.id,
     clientEmail: functions.config().client.email,
   }),
-  databaseURL: "https://[your_project_id].firebaseio.com",
+  databaseURL: process.env.DOMAIN_NAME + ".firebaseio.com",
 });
 
 const db = admin.firestore();
@@ -32,8 +35,8 @@ exports.createCheckoutSession = functions.https.onCall(async (data) => {
             },
         ],
         mode: "payment",
-        success_url: "http://lazycl.web.app/success?id={CHECKOUT_SESSION_ID}",
-        cancel_url: "https://lazycl.web.app/cancel",
+        success_url: process.env.DOMAIN_NAME + "/success?id={CHECKOUT_SESSION_ID}",
+        cancel_url: process.env.DOMAIN_NAME + "/cancel",
     });
     const parsedData = JSON.parse(data.body);
     const entry = db.collection("CoverLetters").doc(session.id);
@@ -58,10 +61,8 @@ exports.getLettersText = functions.https.onCall(async (data) => {
     return lettersRaw;
 });
 
-const openaiGenerationKey = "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";
-
 exports.getOpenAIGenerationKey = functions.https.onCall(async () => {
-    return openaiGenerationKey;
+    return process.env.OPENAI_API_KEY;
 });
 
 exports.app = functions.https.onRequest(app);
