@@ -1,8 +1,7 @@
 import React, {useState} from 'react';
 import './GenerateLetterModal.css';
 import GenerateLetter from '../GenerateLetter/GenerateLetter'
-import { Configuration, OpenAIApi } from "openai";
-import { getOpenAIGenerationKey } from '../firestore/firestore';
+import { generateLetter } from '../openai/openai';
 
 const GenerateLetterModal = () => { 
     const [modalVisible, setModalVisible] = useState(false);
@@ -20,18 +19,6 @@ const GenerateLetterModal = () => {
         userName: '',
         userAddress: '',
     });
-
-    async function getOpenAI() {
-        const openai = await getOpenAIGenerationKey()
-            .then((res) => {
-                const configuration = new Configuration({ apiKey: res.data });
-
-                const openai = new OpenAIApi(configuration);
-
-                return openai;
-            });   
-        return openai; 
-    }
 
     const showModal = () => {
         document.body.classList.add('no-scroll');
@@ -75,7 +62,7 @@ const GenerateLetterModal = () => {
         }
     }
 
-    const handleNext = () => {
+    async function handleNext(){
         switch (step) {
             case 0:
                 if(formData.companyAddress && formData.companyName && formData.employerName){
@@ -104,7 +91,10 @@ const GenerateLetterModal = () => {
             case 3:
                 if(formData.companyAddress && formData.companyName && formData.employerName && formData.userName && formData.userAddress && formData.jobTitle && formData.jobDescription && formData.jobExperience && formData.jobQualities){
                     setStep(step + 1);
-                    generateLetter();
+                    const lettersRaw = await generateLetter(formData).then(res => {
+                        return res;
+                    });
+                    setLetters(lettersRaw);
                     setErrorMessageVisible(false);
                 }
                 else
@@ -115,19 +105,7 @@ const GenerateLetterModal = () => {
         }
     };
 
-    const generateLetter = async () => {
-        const openai = await getOpenAI();
-        let prompt = "Create a cover letter for a " + formData.jobTitle + " , the company is " + formData.companyName + " and the address is " + formData.companyAddress + ", my employer name is " + formData.employerName + ", my name is " + formData.userName + " and I have " + formData.jobExperience + " years of experience " + " , one of my biggest quality at this job is " + formData.jobQualities + ", the description for the job is : " + formData.jobDescription;
-        const res = await openai.createCompletion(
-            {
-                model: "text-davinci-003",
-                prompt: prompt,
-                n: 3,
-                max_tokens: 2000,
-            },
-        );
-        setLetters(res.data.choices);
-    };
+    
 
     return (
         <div className="generateLetterModal">
