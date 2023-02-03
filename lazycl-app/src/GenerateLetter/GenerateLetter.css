@@ -29,6 +29,12 @@
     justify-content: top
 }
 
+.pay-button{
+    width: 8rem;
+    height: 3rem;
+    transition: width 0.2s ease-out 0.2s;
+}
+
 .pay-button .fas {
     margin-right: 10px;
     color: white;
@@ -41,10 +47,18 @@
     margin: 0 10px;
 }
 
+.pay-button.loading{
+    width: 4rem;
+}
+
 .generateLetter iframe{
     height: 18rem;
 }
 
 .generateLetter h3{
     color: var(--main-color)
+}
+
+.generateLetter .button-loader-style{
+    width: 17px;
 }
