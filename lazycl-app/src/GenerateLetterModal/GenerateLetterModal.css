@@ -74,13 +74,14 @@
     position: fixed;
     bottom: 2rem;
     left: 2rem;
+    width: 3.5rem;
   }
   
-  .generateLetterModal .generate-modal .button-next,
-  .generateLetterModal .generate-modal .button-generate {
+  .generateLetterModal .generate-modal .button-next{
     position: fixed;
     bottom: 2rem;
     right: 2rem;
+    width: 3.5rem;
   }
 
   .generateLetterModal .input-container {
@@ -173,4 +174,71 @@
   font-size: 12px;
   align-self: baseline;
   margin-left: 1rem;
+}
+
+.generateLetterModal .generateLetter {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+}
+
+.generateLetterModal .generateLetter .letters-content{
+  display: flex;
+  flex-direction: row;
+  height: 20rem;
+}
+
+.generateLetterModal .generateLetter .letter-content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.generateLetterModal .generateLetter .letter-content .dl-link{
+  text-decoration: none;
+  margin-top: 1rem;
+}
+
+.generateLetterModal .generateLetter h2 {
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: top
+}
+
+.generateLetterModal .pay-button{
+  width: 7rem;
+  height: 3rem;
+  transition: width 0.2s ease-out 0.2s;
+}
+
+.generateLetterModal .pay-button .fas {
+  margin-right: 10px;
+  color: white;
+}
+
+.generateLetterModal .pay-button .separation-bar {
+  width: 1px;
+  height: 15px;
+  background-color: white;
+  margin: 0 10px;
+}
+
+.generateLetterModal .pay-button.loading{
+  width: 4.5rem;
+}
+
+.generateLetterModal .generateLetter iframe{
+  height: 18rem;
+}
+
+.generateLetterModal .generateLetter h3{
+  color: var(--main-color)
+}
+
+.generateLetterModal .generateLetter .button-loader-style{
+  width: 30px;
 }

@@ -1,7 +1,8 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import './GenerateLetterModal.css';
-import GenerateLetter from '../GenerateLetter/GenerateLetter'
 import { generateLetter } from '../openai/openai';
+import buttonloader from '../images/button-loader.gif'
+import { createCheckoutSession } from '../firestore/firestore'
 
 const GenerateLetterModal = () => { 
     const [modalVisible, setModalVisible] = useState(false);
@@ -19,6 +20,8 @@ const GenerateLetterModal = () => {
         userName: '',
         userAddress: '',
     });
+    const [isLoading, setIsLoading] = useState(false);
+    const [showLoader, setShowLoader] = useState(false);
 
     const showModal = () => {
         document.body.classList.add('no-scroll');
@@ -90,12 +93,13 @@ const GenerateLetterModal = () => {
                 break;
             case 3:
                 if(formData.companyAddress && formData.companyName && formData.employerName && formData.userName && formData.userAddress && formData.jobTitle && formData.jobDescription && formData.jobExperience && formData.jobQualities){
-                    setStep(step + 1);
+                    checkoutLoading();
                     const lettersRaw = await generateLetter(formData).then(res => {
                         return res;
                     });
                     setLetters(lettersRaw);
                     setErrorMessageVisible(false);
+                    handleCheckout();
                 }
                 else
                     setErrorMessageVisible(true);
@@ -105,7 +109,48 @@ const GenerateLetterModal = () => {
         }
     };
 
-    
+    async function checkout() {
+        if(letters.length > 0){
+            createCheckoutSession({
+                body: JSON.stringify({
+                    formData: formData,
+                    letters: letters,
+                })
+            })
+            .then(response => {
+                if(response.data) {
+                    window.location.href = response.data
+                }
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+        }
+    }
+
+    useEffect(() => {
+        if(isLoading){
+            setTimeout(() => {
+                setShowLoader(true);
+            }, 500)
+        }
+    }, [isLoading])
+
+    async function handleCheckout() {
+        if(!isLoading){
+            await checkout();
+        }
+    }
+
+    function checkoutLoading() {
+        if(isLoading){
+            setIsLoading(false);
+        }
+        else {
+            setIsLoading(true);
+            setShowLoader(false);
+        }
+    }
 
     return (
         <div className="generateLetterModal">
@@ -118,7 +163,7 @@ const GenerateLetterModal = () => {
                 <div className="generate-modal">
                     <div className="generate-modal-content">
                         <div className="loading-bar-bg">
-                            <div className="loading-bar" style={{ width: `${(step / 4) * 100}%` }} />
+                            <div className="loading-bar" style={{ width: `${(step / 3) * 100}%` }} />
                         </div>
                         <button onClick={closeModal} className="button-close">&times;</button>
                         { errorMessageVisible && <p className='errorMessage'>Please make sure you have filled in all the information requested !</p> }
@@ -225,7 +270,7 @@ const GenerateLetterModal = () => {
                             </>              
                         )}
                         { 
-                            step <= 3 && <button onClick={handleNext} className="standard-button button-next">
+                            step <= 2 && <button onClick={handleNext} className="standard-button button-next">
                                 <i className="fa-solid fa-arrow-right"></i>
                             </button>
                         }
@@ -235,7 +280,21 @@ const GenerateLetterModal = () => {
                             </button>
                         }
                         {
-                            step === 4 && <GenerateLetter letters={letters} formData={formData}/>
+                            step === 3 && <div className="generateLetter">
+                                <button className={isLoading ? "standard-button pay-button loading" : "standard-button pay-button"} onClick={handleNext}>
+                                    { isLoading && !errorMessageVisible ? 
+                                        <>
+                                            { showLoader && <img src={buttonloader} className="button-loader-style"/> }
+                                        </>
+                                        :
+                                        <>
+                                            <i className="fa-solid fa-lock"></i>
+                                            <div className="separation-bar"></div>
+                                            Pay
+                                        </>
+                                    }
+                                </button>
+                            </div>
                         }
                     </div>
                 </div>
