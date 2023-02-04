@@ -30,7 +30,7 @@
 }
 
 .pay-button{
-    width: 8rem;
+    width: 7rem;
     height: 3rem;
     transition: width 0.2s ease-out 0.2s;
 }
@@ -48,7 +48,7 @@
 }
 
 .pay-button.loading{
-    width: 4rem;
+    width: 4.5rem;
 }
 
 .generateLetter iframe{
@@ -60,5 +60,5 @@
 }
 
 .generateLetter .button-loader-style{
-    width: 17px;
+    width: 30px;
 }

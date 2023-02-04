@@ -7,6 +7,7 @@ import { createCheckoutSession } from '../firestore/firestore'
 const GenerateLetter = ({letters, formData}) => {
 
     const [isLoading, setIsLoading] = useState(false);
+    const [showLoader, setShowLoader] = useState(false)
 
     async function checkout() {
         if(letters.length > 0){
@@ -28,17 +29,22 @@ const GenerateLetter = ({letters, formData}) => {
     }
 
     useEffect(() => {
-        console.log('isLoading', isLoading);
+        if(isLoading){
+            setTimeout(() => {
+                setShowLoader(true);
+            }, 500)
+        }
     }, [isLoading])
 
     async function handleCheckout() {
-        console.log('clicked')
         if(isLoading){
             setIsLoading(false);
         }
-        else 
+        else {
             setIsLoading(true);
-        // await checkout();
+            setShowLoader(false);
+        }
+        await checkout();
     }
 
     return(
@@ -47,13 +53,13 @@ const GenerateLetter = ({letters, formData}) => {
             { letters.length > 0 && <button className={isLoading ? "standard-button pay-button loading" : "standard-button pay-button"} onClick={handleCheckout}>
                 { isLoading ? 
                     <>
-                        <img src={buttonloader} className="button-loader-style"/>
+                        { showLoader && <img src={buttonloader} className="button-loader-style"/> }
                     </>
                     :
                     <>
                         <i className="fa-solid fa-lock"></i>
                         <div className="separation-bar"></div>
-                        $1.99
+                        Pay
                     </>
                 }
                 </button>
