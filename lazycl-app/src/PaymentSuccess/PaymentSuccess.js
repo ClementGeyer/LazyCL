@@ -30,6 +30,7 @@ const PaymentSuccess = () => {
     function createPDF(data) {
         const formData = data.formData;
         let i = 1;
+        let docs = {};
         for (var letter of data.letters){
             const doc = new jsPDF();
             doc.setFontSize(26)
@@ -50,6 +51,17 @@ const PaymentSuccess = () => {
             i++;
         }
         setHasDL(true);
+    }
+
+    function zipFiles(pdfs) {
+        const zip = require("jszip")();
+        for(let i = 0; i < pdfs.length; i++) {
+            //Zip files with name
+            zip.file(pdfs[i+1].name, pdfs[i+1].file);
+        }
+        zip.generateAsync({type: "blob"}).then(content => {
+            //saveAs(content, "CoverLetters.zip");
+        })
     }
 
     return(

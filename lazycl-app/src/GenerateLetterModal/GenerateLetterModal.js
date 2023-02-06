@@ -3,6 +3,7 @@ import './GenerateLetterModal.css';
 import { generateLetter } from '../openai/openai';
 import buttonloader from '../images/button-loader.gif'
 import { createCheckoutSession } from '../firestore/firestore'
+import loading from '../images/loading.gif'
 
 const GenerateLetterModal = () => { 
     const [modalVisible, setModalVisible] = useState(false);
@@ -93,17 +94,19 @@ const GenerateLetterModal = () => {
                 break;
             case 3:
                 if(formData.companyAddress && formData.companyName && formData.employerName && formData.userName && formData.userAddress && formData.jobTitle && formData.jobDescription && formData.jobExperience && formData.jobQualities){
-                    checkoutLoading();
+                    setStep(step + 1);
+                    setErrorMessageVisible(false);
                     const lettersRaw = await generateLetter(formData).then(res => {
                         return res;
                     });
                     setLetters(lettersRaw);
-                    setErrorMessageVisible(false);
-                    handleCheckout();
                 }
                 else
                     setErrorMessageVisible(true);
                 break;
+            case 4:
+                handleCheckout();
+                checkoutLoading();
             default:
                 break;
         }
@@ -163,7 +166,7 @@ const GenerateLetterModal = () => {
                 <div className="generate-modal">
                     <div className="generate-modal-content">
                         <div className="loading-bar-bg">
-                            <div className="loading-bar" style={{ width: `${(step / 3) * 100}%` }} />
+                            <div className="loading-bar" style={{ width: `${(step / 4) * 100}%` }} />
                         </div>
                         <button onClick={closeModal} className="button-close">&times;</button>
                         { errorMessageVisible && <p className='errorMessage'>Please make sure you have filled in all the information requested !</p> }
@@ -270,7 +273,7 @@ const GenerateLetterModal = () => {
                             </>              
                         )}
                         { 
-                            step <= 2 && <button onClick={handleNext} className="standard-button button-next">
+                            step <= 3 && <button onClick={handleNext} className="standard-button button-next">
                                 <i className="fa-solid fa-arrow-right"></i>
                             </button>
                         }
@@ -280,8 +283,12 @@ const GenerateLetterModal = () => {
                             </button>
                         }
                         {
-                            step === 3 && <div className="generateLetter">
-                                <button className={isLoading ? "standard-button pay-button loading" : "standard-button pay-button"} onClick={handleNext}>
+                            step === 4 && <div className="generateLetter">
+                                { letters.length === 0 && <div>
+                                    <h2>Please wait for generation</h2>
+                                    <img src={buttonloader} />
+                                    </div> }
+                                { letters.length > 0 && <button className={isLoading ? "standard-button pay-button loading" : "standard-button pay-button"} onClick={handleNext}>
                                     { isLoading && !errorMessageVisible ? 
                                         <>
                                             { showLoader && <img src={buttonloader} className="button-loader-style"/> }
@@ -290,10 +297,10 @@ const GenerateLetterModal = () => {
                                         <>
                                             <i className="fa-solid fa-lock"></i>
                                             <div className="separation-bar"></div>
-                                            Pay
+                                            Go to checkout
                                         </>
                                     }
-                                </button>
+                                </button> }
                             </div>
                         }
                     </div>

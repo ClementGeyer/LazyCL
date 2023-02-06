@@ -176,14 +176,11 @@
   margin-left: 1rem;
 }
 
-.generateLetterModal .generateLetter {
+.generateLetterModal .generateLetter div {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
 }
 
 .generateLetterModal .generateLetter .letters-content{
@@ -210,7 +207,7 @@
 }
 
 .generateLetterModal .pay-button{
-  width: 7rem;
+  width: 13rem;
   height: 3rem;
   transition: width 0.2s ease-out 0.2s;
 }
