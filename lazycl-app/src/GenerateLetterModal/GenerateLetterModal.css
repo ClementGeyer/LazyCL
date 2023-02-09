@@ -247,5 +247,6 @@
 
   .generateLetterModal .generate-modal .generate-modal-content {
     width: 80%;
+    height: 90%;
   }
 }
