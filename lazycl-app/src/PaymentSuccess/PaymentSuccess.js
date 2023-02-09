@@ -16,8 +16,7 @@ const PaymentSuccess = () => {
     }, [lettersRawText])
 
     const returnHome = () => {
-        console.log(process.env.DOMAIN_NAME);
-        //window.location.href = process.env.DOMAIN_NAME
+        window.location.href = "http://lazycl.web.app"
     };
 
     async function sendLetters() {

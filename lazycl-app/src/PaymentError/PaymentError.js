@@ -4,7 +4,7 @@ import './PaymentError.css'
 const PaymentError = () => {
 
     const returnHome = () => {
-        window.location.href = process.env.DOMAIN_NAME
+        window.location.href = "http://lazycl.web.app"
     };
 
     return(
