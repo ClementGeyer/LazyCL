@@ -239,3 +239,13 @@
 .generateLetterModal .generateLetter .button-loader-style{
   width: 30px;
 }
+
+@media (max-width: 425px) {
+  .generateLetterModal .generateLetterMainButton .main-button{
+    width: 80%;
+  }
+
+  .generateLetterModal .generate-modal .generate-modal-content {
+    width: 80%;
+  }
+}

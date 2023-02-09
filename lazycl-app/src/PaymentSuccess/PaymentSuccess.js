@@ -16,7 +16,8 @@ const PaymentSuccess = () => {
     }, [lettersRawText])
 
     const returnHome = () => {
-        window.location.href = process.env.DOMAIN_NAME
+        console.log(process.env.DOMAIN_NAME);
+        //window.location.href = process.env.DOMAIN_NAME
     };
 
     async function sendLetters() {

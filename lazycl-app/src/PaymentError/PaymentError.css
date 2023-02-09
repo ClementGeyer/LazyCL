@@ -28,6 +28,7 @@
 
 .paymentError .paymentErrorContent h2 {
     margin-top: 2rem;
+    text-align: center;
 }
 
 .paymentError .paymentErrorContent .button-close {
@@ -44,8 +45,8 @@
 *{padding:0;margin:0}
 
 .paymentError .checkmark {
-    width: 150px;
-    height: 150px;
+    width: 250px;
+    height: 250px;
     border-radius: 50%;
     display: block;
     stroke-width: 2;
@@ -73,10 +74,10 @@
 }
 
 .paymentError .wrapperCancel{
-    padding-top: 8rem;
     display:flex;
     justify-content:center;
     align-items:center;
+    height: 100%;
 }
 
 @keyframes stroke {
@@ -97,5 +98,11 @@
 @keyframes fill {
     100% {
         box-shadow: inset 0px 0px 0px 30px #de2020;
+    }
+}
+
+@media (max-width: 425px) {
+    .paymentError .paymentErrorContent{
+        width: 80%;
     }
 }

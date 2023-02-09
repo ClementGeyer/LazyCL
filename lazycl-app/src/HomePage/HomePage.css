@@ -239,6 +239,38 @@ body {
     margin: 0 4rem;
   }
 
+  @media (max-width: 425px) {
+    .homepage{
+      background: url('../images/homepage-bg.png') repeat;
+    }
+    
+    .homepage .icon-div {
+      flex-direction: column;
+      margin-top: 2rem;
+    }
+
+    .homepage .icon-div .icon-container {
+      margin: 1rem 0;
+    }
+
+    .homepage .icon-div .icon-text {
+      margin: 0;
+    }
+    
+    .homepage .modal img{
+      width: 23rem;
+      margin-top: 10rem;
+    }
+
+    .homepage .resume-picture{
+      margin: 2rem 0;
+    }
+
+    .homepage .card-container .card p {
+      width: 90%;
+    }
+  }
+
   .homepage-bg{
     position: absolute;
     z-index: -1;
