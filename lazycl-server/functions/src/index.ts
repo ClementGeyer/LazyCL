@@ -20,7 +20,7 @@ const db = admin.firestore();
 
 exports.createCheckoutSession = functions.https.onCall(async (data) => {
     // eslint-disable-next-line  @typescript-eslint/no-var-requires
-    const stripe = require("stripe")(functions.config().stripe.secret_key);
+    const stripe = require("stripe")(functions.config().stripe.key);
     const session = await stripe.checkout.sessions.create({
         line_items: [
             {

@@ -9,6 +9,7 @@ const GenerateLetterModal = () => {
     const [modalVisible, setModalVisible] = useState(false);
     const [step, setStep] = useState(0);
     const [errorMessageVisible, setErrorMessageVisible] = useState(false);
+    const [generationError, setGenerationError] = useState(false);
     const [letters, setLetters] = useState([]);
     const [formData, setFormData] = useState({
         companyAddress: '',
@@ -99,7 +100,11 @@ const GenerateLetterModal = () => {
                     const lettersRaw = await generateLetter(formData).then(res => {
                         return res;
                     });
-                    setLetters(lettersRaw);
+                    if(lettersRaw === "error"){
+                        setGenerationError(true);
+                    } else {
+                        setLetters(lettersRaw);
+                    }    
                 }
                 else
                     setErrorMessageVisible(true);
@@ -301,6 +306,9 @@ const GenerateLetterModal = () => {
                                         </>
                                     }
                                 </button> }
+                                {
+                                    generationError && <h2>Generation failed, please try again ...</h2>
+                                }
                             </div>
                         }
                     </div>
